@@ -30,7 +30,7 @@ GameFrameX는 "게임 엔티티"를 `IActor`로, "실행 대기 메시지"를 `I
 
 ```mermaid
 flowchart TD
-    Client["클라이언트<br/>Unity / Godot / LayaBox"]
+    Client["클라이언트<br/>Unity / Godot"]
     Net["네트워크 계층<br/>TCP / WebSocket / HTTP / KCP"]
     Router["메시지 라우팅<br/>EntityComponent + 메시지 디스패치"]
     subgraph Actors["Actor 계층"]

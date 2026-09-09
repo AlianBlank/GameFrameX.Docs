@@ -72,7 +72,7 @@ Source: [README.md#L338-L344](https://github.com/GameFrameX/GameFrameX.Protobuf/
 ```bash
 docker run --rm \
   -v ./Protobuf:/protos \
-  -v ./Laya/src/gameframex/protobuf:/output \
+  -v ./TypeScriptClient/src/gameframex/protobuf:/output \
   gameframex/gameframex-tools:latest \
   --mode typescript --inputPath /protos --outputPath /output
 ```

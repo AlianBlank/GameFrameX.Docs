@@ -69,7 +69,6 @@ gh release download --repo GameFrameX/GameFrameX.Protobuf --pattern 'csharp-clie
   - `Proto2CppExport.sh` / `.bat`：导出 C++
   - `Proto2GoExport.sh` / `.bat`：导出 Go
   - `Proto2TsExport.sh` / `.bat`：导出 TypeScript
-  - `Proto2TsExport_LayaBox.sh`：LayaBox 专用 TS
   - `Proto2LuaExport.sh` / `.bat`：导出 Lua
 
 示例脚本内容（来自仓库）：

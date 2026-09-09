@@ -25,7 +25,6 @@ GameFrameX/                   # 项目根目录
 ├── Server/                   # 游戏服务器（.NET 10，Actor 模型 + 热更新）
 ├── Unity/                    # Unity 客户端工程（含 HybridCLR 热更、YooAsset 资源）
 ├── Godot/                    # Godot 4 客户端工程（C#，与 Unity 客户端功能对齐）
-├── LayaBox/                  # LayaAir 客户端工程（可选客户端）
 ├── Config/                   # LuBan 配置表：Excel 在这改，一键生成两端代码
 ├── Protobuf/                 # 通讯协议：.proto 在这改，一键导出各端代码
 ├── FairyGUIProject/          # UI 编辑工程（FairyGUI 编辑器打开 Game.fairy）
@@ -42,7 +41,6 @@ GameFrameX/                   # 项目根目录
 | `Server/` | 游戏服务器本体，玩家的登录、战斗、存档逻辑都在这跑 | 跑服务器、写服务器逻辑 |
 | `Unity/` | Unity 客户端工程，用 Unity 编辑器打开 | 跑客户端、写客户端逻辑 |
 | `Godot/` | Godot 4 客户端工程（C#），与 Unity 客户端功能对齐，连同一套服务器 | 用 Godot 时的客户端 |
-| `LayaBox/` | LayaAir 版客户端，和 Unity/Godot 二选一 | 只有用 LayaAir 时才碰 |
 | `Config/` | 配置表工程，Excel 都放这 | 改数值、加道具、加关卡 |
 | `Protobuf/` | 通讯协议定义，`.proto` 文件都放这 | 客户端和服务器之间加新消息 |
 | `FairyGUIProject/` | UI 编辑工程，界面在这里面画（推荐方案，非必须；不用 FairyGUI 时可无视此目录） | 改界面、加界面 |
@@ -81,7 +79,7 @@ flowchart LR
 
 ```mermaid
 flowchart LR
-    C[客户端<br/>Unity / Godot / LayaBox] -- "登录、战斗等消息（TCP/HTTP/WS）" --> S3[服务器<br/>Server/]
+    C[客户端<br/>Unity / Godot] -- "登录、战斗等消息（TCP/HTTP/WS）" --> S3[服务器<br/>Server/]
     S3 -- "读写存档" --> D[(MongoDB<br/>自己的数据库)]
 ```
 
@@ -112,7 +110,6 @@ flowchart LR
 |------|------|
 | [GameFrameX.Foundation](https://github.com/GameFrameX/GameFrameX.Foundation) | 服务器底层库，以 NuGet 包形式被 Server 引用，构建时自动还原，**无需 clone** |
 | [GameFrameX.Admin](https://github.com/GameFrameX/GameFrameX.Admin) | 管理后台（部分源码不开源），[在线演示](https://game.admin.web.vue.alianblank.com) |
-| [GameFrameX.CocosCreator](https://github.com/GameFrameX/GameFrameX.CocosCreator) | Cocos Creator 版客户端（聚合仓未含） |
 | [GameFrameX.Docs](https://github.com/GameFrameX/GameFrameX.Docs) | 文档站源码 |
 
 ## 改代码去哪个仓库？
@@ -122,7 +119,6 @@ flowchart LR
 | `Server/` | https://github.com/GameFrameX/GameFrameX.Server |
 | `Unity/` | https://github.com/GameFrameX/GameFrameX.Unity |
 | `Godot/` | https://github.com/GameFrameX/GameFrameX.Godot |
-| `LayaBox/` | https://github.com/GameFrameX/GameFrameX.LayaBox |
 | `Config/` | https://github.com/GameFrameX/GameFrameX.Config |
 | `Protobuf/` | https://github.com/GameFrameX/GameFrameX.Protobuf |
 | `FairyGUIProject/` | https://github.com/GameFrameX/GameFrameX.FairyGUIProject |

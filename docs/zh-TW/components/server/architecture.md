@@ -30,7 +30,7 @@ GameFrameX 將「遊戲實體」封裝為 `IActor`,將「待處理訊息」封�
 
 ```mermaid
 flowchart TD
-    Client["客戶端<br/>Unity / Godot / LayaBox"]
+    Client["客戶端<br/>Unity / Godot"]
     Net["網路層<br/>TCP / WebSocket / HTTP / KCP"]
     Router["訊息路由<br/>EntityComponent + 訊息分發"]
     subgraph Actors["Actor 層"]

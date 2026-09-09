@@ -87,7 +87,7 @@ After starting, do two things to confirm the service is running normally:
 
 ```mermaid
 flowchart TD
-    Client["Client<br/>Unity3D / Godot / LayaBox"] --> Net["Network Layer<br/>TCP / UDP / WebSocket / HTTP"]
+    Client["Client<br/>Unity3D / Godot"] --> Net["Network Layer<br/>TCP / UDP / WebSocket / HTTP"]
     Net --> Launcher["GameFrameX.Launcher<br/>Process Entry Point"]
     Launcher --> Actor["Actor Model<br/>Based on TPL DataFlow"]
     Actor --> Apps["Apps Layer<br/>Persistent State"]

@@ -87,7 +87,7 @@ dotnet run --project GameFrameX.Launcher -- \
 
 ```mermaid
 flowchart TD
-    Client["클라이언트<br/>Unity3D / Godot / LayaBox"] --> Net["네트워크 레이어<br/>TCP / UDP / WebSocket / HTTP"]
+    Client["클라이언트<br/>Unity3D / Godot"] --> Net["네트워크 레이어<br/>TCP / UDP / WebSocket / HTTP"]
     Net --> Launcher["GameFrameX.Launcher<br/>프로세스 진입점"]
     Launcher --> Actor["Actor 모델<br/>TPL DataFlow 기반"]
     Actor --> Apps["Apps 레이어<br/>상태 영속화"]

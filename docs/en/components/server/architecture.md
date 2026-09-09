@@ -30,7 +30,7 @@ GameFrameX encapsulates "game entities" as `IActor` and "pending messages" as `I
 
 ```mermaid
 flowchart TD
-    Client["Client<br/>Unity / Godot / LayaBox"]
+    Client["Client<br/>Unity / Godot"]
     Net["Network Layer<br/>TCP / WebSocket / HTTP / KCP"]
     Router["Message Routing<br/>EntityComponent + Message Dispatch"]
     subgraph Actors["Actor Layer"]

@@ -30,7 +30,7 @@ GameFrameX は「ゲーム エンティティ」を `IActor` に、「実行待�
 
 ```mermaid
 flowchart TD
-    Client["クライアント<br/>Unity / Godot / LayaBox"]
+    Client["クライアント<br/>Unity / Godot"]
     Net["ネットワーク層<br/>TCP / WebSocket / HTTP / KCP"]
     Router["メッセージ ルーティング<br/>EntityComponent + メッセージ分发"]
     subgraph Actors["Actor 層"]

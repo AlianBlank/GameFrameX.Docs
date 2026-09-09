@@ -30,7 +30,7 @@ GameFrameX 把"游戏实体"封装成 `IActor`,把"待执行消息"封装成 `IW
 
 ```mermaid
 flowchart TD
-    Client["客户端<br/>Unity / Godot / LayaBox"]
+    Client["客户端<br/>Unity / Godot"]
     Net["网络层<br/>TCP / WebSocket / HTTP / KCP"]
     Router["消息路由<br/>EntityComponent + 消息分发"]
     subgraph Actors["Actor 层"]

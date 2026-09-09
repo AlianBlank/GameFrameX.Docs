@@ -50,7 +50,7 @@ REM 4) Go
 call Proto2GoExport.bat
 REM 5) Lua
 call Proto2LuaExport.bat
-REM 6) TypeScript(默认 LayaBox 输出)
+REM 6) TypeScript
 call Proto2TsExport.bat
 ```
 
@@ -63,7 +63,7 @@ call Proto2TsExport.bat
 | C++ | Proto2CppExport.bat / .sh | cpp | `../Unreal/Source/Proto` | GameFrameX.Proto |
 | Go | Proto2GoExport.bat / .sh | go | `../GoServer/proto` | proto |
 | Lua | Proto2LuaExport.bat / .sh | lua | `../Unity/Assets/Scripts/Proto` | GameFrameX.Proto |
-| TypeScript | Proto2TsExport.bat / .sh、Proto2TsExport_LayaBox.sh | ts | `../Laya/Assets/Scripts/Proto` | GameFrameX.Proto |
+| TypeScript | Proto2TsExport.bat / .sh | ts | `../TypeScriptClient/Assets/Scripts/Proto` | GameFrameX.Proto |
 
 Source: [Proto2CsExport_All.bat](https://github.com/GameFrameX/GameFrameX.Protobuf/blob/main/Proto2CsExport_All.bat#L1-L3) · [Proto2CppExport.sh](https://github.com/GameFrameX/GameFrameX.Protobuf/blob/main/Proto2CppExport.sh#L1-L3) · [Proto2GoExport.bat](https://github.com/GameFrameX/GameFrameX.Protobuf/blob/main/Proto2GoExport.bat#L1-L2)
 
@@ -93,7 +93,6 @@ chmod +x export_all.sh
 
 - 只导 C#(包括客户端+服务端):直接用 `Proto2CsExport_All.bat`,最快。
 - 只导一组语言:从下表中挑选对应脚本,放进上述批处理即可。
-- TypeScript 区分默认与 LayaBox 引擎:分别对应 `Proto2TsExport.sh` 与 `Proto2TsExport_LayaBox.sh`,选一个调用。
 
 ## 常见错误
 
@@ -110,4 +109,3 @@ chmod +x export_all.sh
 - [Proto2GoExport.bat](https://github.com/GameFrameX/GameFrameX.Protobuf/blob/main/Proto2GoExport.bat)
 - [Proto2LuaExport.bat](https://github.com/GameFrameX/GameFrameX.Protobuf/blob/main/Proto2LuaExport.bat)
 - [Proto2TsExport.sh](https://github.com/GameFrameX/GameFrameX.Protobuf/blob/main/Proto2TsExport.sh)
-- [Proto2TsExport_LayaBox.sh](https://github.com/GameFrameX/GameFrameX.Protobuf/blob/main/Proto2TsExport_LayaBox.sh)
