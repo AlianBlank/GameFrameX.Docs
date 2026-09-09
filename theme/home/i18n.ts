@@ -39,6 +39,16 @@ export interface LandingTranslations {
     protocolBadge: string;
     clientLabel: string;
     serverLabel: string;
+    platformsLabel: string;
+    platforms: string[];
+  };
+  versus: {
+    eyebrow: string;
+    title: string;
+    beforeLabel: string;
+    beforeItems: string[];
+    afterLabel: string;
+    afterItems: string[];
   };
   engines: { name: string; desc: string }[];
   quickStart: {
@@ -79,6 +89,19 @@ export interface LandingTranslations {
     primary: string;
     secondary: string;
     socialTitle: string;
+  };
+  showcase: {
+    eyebrow: string;
+    title: string;
+    subtitle: string;
+    prev: string;
+    next: string;
+    games: {
+      name: string;
+      sub: string;
+      company: string;
+      desc: string;
+    }[];
   };
 }
 
@@ -146,6 +169,26 @@ const en: LandingTranslations = {
     protocolBadge: 'Shared Protocol',
     clientLabel: 'Client',
     serverLabel: 'Server',
+    platformsLabel: 'Ship to',
+    platforms: ['iOS', 'Android', 'Windows', 'macOS', 'Linux', 'WebGL'],
+  },
+  versus: {
+    eyebrow: '// the usual way vs gameframex',
+    title: 'One feature, two ways to build it',
+    beforeLabel: 'The usual way',
+    beforeItems: [
+      'Two message definitions — Item.cs (client) + item.ts (server)',
+      'Serialization hand-written twice',
+      'One field change, manual sync across both ends',
+      'The spot you miss blows up during integration',
+    ],
+    afterLabel: 'GameFrameX',
+    afterItems: [
+      'One Bag_100.proto, shared by both ends',
+      'Client / server code generated automatically',
+      'Change a field once — both ends stay in sync',
+      'Type-safe: mismatches surface at compile time',
+    ],
   },
   engines: [
     { name: 'Unity', desc: 'Industry-leading engine with full HybridCLR hot reload support' },
@@ -195,6 +238,7 @@ const en: LandingTranslations = {
       { title: 'Server Source', desc: 'C# game server used by the quick start.', href: 'https://github.com/GameFrameX/GameFrameX.Server' },
       { title: 'Unity Client Docs', desc: 'Client integration and component guides.', href: '/client/unity/' },
       { title: 'Docs Repository', desc: 'Documentation source and contribution entry.', href: 'https://github.com/AlianBlank/GameFrameX.Docs' },
+      { title: 'Admin Console', desc: 'Operations admin panel — with a live demo.', href: 'https://game.admin.web.vue.alianblank.com' },
     ],
     nextTitle: 'Recommended Reading',
     next: [
@@ -208,15 +252,48 @@ const en: LandingTranslations = {
   },
   community: {
     metrics: [
-      { value: 'Open Source', label: 'Apache-2.0 Framework' },
-      { value: '2', label: 'Client Engines' },
-      { value: '1', label: 'Language, Client to Server' },
+      { value: '646★', label: 'Stars on the main repo' },
+      { value: '100+', label: 'open-source repos' },
+      { value: 'Apache-2.0', label: 'fully open license' },
     ],
     ctaTitle: 'Launch Your Game Server in 3 Minutes',
     ctaSubtitle: 'Join the growing community of developers using GameFrameX.',
     primary: 'Quick Start',
     secondary: 'View on GitHub',
     socialTitle: 'Join the Community',
+  },
+  showcase: {
+    eyebrow: '// production',
+    title: 'Built with GameFrameX',
+    subtitle: 'Real games, live in production — swipe through the lineup.',
+    prev: 'Scroll left',
+    next: 'Scroll right',
+    games: [
+      {
+        name: 'Animal Garden · どうぶつの花屋',
+        sub: 'JP & KR editions · Simulation',
+        company: 'GARDA PTE. LTD. / Shenzhen Tianfu Technology',
+        desc: 'A cozy flower-shop management sim with a real-flower delivery hook — run your shop in-game, then order actual bouquets. Live on the Japanese App Store and Korean Google Play.',
+      },
+      {
+        name: '深夜的烧烤店',
+        sub: 'Late-Night BBQ · Idle Simulation',
+        company: 'Shanghai Smart Dog Technology Co., LTD',
+        desc: 'Run a tiny BBQ joint in a quiet town — craft the menu, mind the grill, hire staff. A cozy idle management sim on TapTap, the App Store, and Google Play.',
+      },
+      {
+        name: '连续黑白',
+        sub: 'Endless Loop · Strategy',
+        company: 'Hainan Shanhai Heming Technology Co., Ltd',
+        desc: 'Trapped in a time loop, lead time travelers to grow the economy, push technology forward, and rewrite a doomed ending.',
+      },
+      {
+        name: '异次元防线',
+        sub: 'Dimensional Defense · Tower Defense',
+        company: 'GOGO YOO',
+        desc: 'A strategy tower-defense where magic meets machinery — live on Google Play.',
+      },
+    ],
   },
 };
 
@@ -282,6 +359,26 @@ const zhCN: LandingTranslations = {
     protocolBadge: '共享协议',
     clientLabel: '客户端',
     serverLabel: '服务端',
+    platformsLabel: '发布目标平台',
+    platforms: ['iOS', 'Android', 'Windows', 'macOS', 'Linux', 'WebGL'],
+  },
+  versus: {
+    eyebrow: '// 传统做法对比',
+    title: '同一个功能，两种做法',
+    beforeLabel: '传统做法',
+    beforeItems: [
+      '消息定义写两份 — Item.cs（客户端）+ item.ts（服务端）',
+      '序列化代码手写两遍',
+      '改一个字段，人肉同步两端',
+      '漏改的那处，联调时才炸出来',
+    ],
+    afterLabel: 'GameFrameX',
+    afterItems: [
+      '一份 Bag_100.proto，双端共享',
+      '客户端 / 服务端代码自动生成',
+      '改字段只改一处，两端同步',
+      '类型安全，编译期暴露问题',
+    ],
   },
   engines: [
     { name: 'Unity', desc: '行业领先引擎，完整支持 HybridCLR 热更新' },
@@ -331,6 +428,7 @@ const zhCN: LandingTranslations = {
       { title: '服务端源码', desc: '快速开始使用的 C# 游戏服务器。', href: 'https://github.com/GameFrameX/GameFrameX.Server' },
       { title: 'Unity 客户端文档', desc: '客户端接入和组件使用说明。', href: '/client/unity/' },
       { title: '文档仓库', desc: '文档源码和贡献入口。', href: 'https://github.com/AlianBlank/GameFrameX.Docs' },
+      { title: 'Admin 管理后台', desc: '运营管理后台，附在线演示。', href: 'https://game.admin.web.vue.alianblank.com' },
     ],
     nextTitle: '推荐阅读',
     next: [
@@ -344,15 +442,48 @@ const zhCN: LandingTranslations = {
   },
   community: {
     metrics: [
-      { value: '开源', label: 'Apache-2.0 框架' },
-      { value: '2', label: '客户端引擎' },
-      { value: '1', label: '客户端到服务端的语言' },
+      { value: '646★', label: '主仓库 GitHub Stars' },
+      { value: '100+', label: '开源仓库' },
+      { value: 'Apache-2.0', label: '完全开源协议' },
     ],
     ctaTitle: '3 分钟启动你的游戏服务器',
     ctaSubtitle: '加入越来越多使用 GameFrameX 的开发者社区。',
     primary: '开始使用',
     secondary: '在 GitHub 上查看',
     socialTitle: '加入社区',
+  },
+  showcase: {
+    eyebrow: '// 实际项目',
+    title: '谁在用 GameFrameX',
+    subtitle: '这些游戏已经上线运营，左右滑动查看。',
+    prev: '向左滚动',
+    next: '向右滚动',
+    games: [
+      {
+        name: 'どうぶつの花屋 · 动物花店',
+        sub: '日韩双版本 · 模拟经营',
+        company: '深圳市天苻科技有限公司',
+        desc: '花店经营模拟 × 真实鲜花配送联动：玩家在游戏里经营自己的花店，还能下单收到真正的鲜花。已上线日本 App Store 与韩国 Google Play。',
+      },
+      {
+        name: '深夜的烧烤店',
+        sub: '放置经营 · 模拟',
+        company: 'Shanghai Smart Dog Technology Co., LTD',
+        desc: '在小城开一家属于自己的烧烤店：制定菜单、掌控火候、雇佣员工，休闲又上头的放置经营。',
+      },
+      {
+        name: '连续黑白',
+        sub: '无限轮回 · 策略',
+        company: 'Hainan Shanhai Heming Technology Co., Ltd',
+        desc: '陷入无限轮回的时间线，带领穿越者发展经济、推动科技，改写世界注定毁灭的结局。',
+      },
+      {
+        name: '异次元防线',
+        sub: '異次元防線 · 塔防策略',
+        company: 'GOGO YOO',
+        desc: '魔法与齿轮交织的策略塔防，指尖主宰文明存续。已上线 Google Play。',
+      },
+    ],
   },
 };
 
@@ -418,6 +549,26 @@ const zhTW: LandingTranslations = {
     protocolBadge: '共享協定',
     clientLabel: '用戶端',
     serverLabel: '伺服器端',
+    platformsLabel: '發布目標平台',
+    platforms: ['iOS', 'Android', 'Windows', 'macOS', 'Linux', 'WebGL'],
+  },
+  versus: {
+    eyebrow: '// 傳統做法對比',
+    title: '同一個功能，兩種做法',
+    beforeLabel: '傳統做法',
+    beforeItems: [
+      '訊息定義寫兩份 — Item.cs（用戶端）+ item.ts（伺服器）',
+      '序列化程式碼手寫兩遍',
+      '改一個欄位，人工同步兩端',
+      '漏改的那處，聯調時才炸出來',
+    ],
+    afterLabel: 'GameFrameX',
+    afterItems: [
+      '一份 Bag_100.proto，雙端共享',
+      '用戶端 / 伺服器程式碼自動生成',
+      '改欄位只改一處，兩端同步',
+      '型別安全，編譯期暴露問題',
+    ],
   },
   engines: [
     { name: 'Unity', desc: '業界領先引擎，完整支援 HybridCLR 熱更新' },
@@ -467,6 +618,7 @@ const zhTW: LandingTranslations = {
       { title: '伺服器原始碼', desc: '快速開始使用的 C# 遊戲伺服器。', href: 'https://github.com/GameFrameX/GameFrameX.Server' },
       { title: 'Unity 用戶端文件', desc: '用戶端接入和組件使用說明。', href: '/client/unity/' },
       { title: '文件儲存庫', desc: '文件原始碼和貢獻入口。', href: 'https://github.com/AlianBlank/GameFrameX.Docs' },
+      { title: 'Admin 管理後台', desc: '營運管理後台，附線上演示。', href: 'https://game.admin.web.vue.alianblank.com' },
     ],
     nextTitle: '推薦閱讀',
     next: [
@@ -480,15 +632,48 @@ const zhTW: LandingTranslations = {
   },
   community: {
     metrics: [
-      { value: '開源', label: 'Apache-2.0 框架' },
-      { value: '2', label: '用戶端引擎' },
-      { value: '1', label: '用戶端到伺服器的語言' },
+      { value: '646★', label: '主儲存庫 GitHub Stars' },
+      { value: '100+', label: '開源儲存庫' },
+      { value: 'Apache-2.0', label: '完全開源授權條款' },
     ],
     ctaTitle: '3 分鐘啟動你的遊戲伺服器',
     ctaSubtitle: '加入越來越多使用 GameFrameX 的開發者社群。',
     primary: '開始使用',
     secondary: '在 GitHub 上查看',
     socialTitle: '加入社群',
+  },
+  showcase: {
+    eyebrow: '// 實際專案',
+    title: '誰在用 GameFrameX',
+    subtitle: '這些遊戲已經上線營運，左右滑動查看。',
+    prev: '向左滾動',
+    next: '向右滾動',
+    games: [
+      {
+        name: 'どうぶつの花屋 · 動物花店',
+        sub: '日韓雙版本 · 模擬經營',
+        company: '深圳市天苻科技有限公司',
+        desc: '花店經營模擬 × 真實鮮花配送聯動：玩家在遊戲裡經營自己的花店，還能下單收到真正的鮮花。已上線日本 App Store 與韓國 Google Play。',
+      },
+      {
+        name: '深夜的燒烤店',
+        sub: '放置經營 · 模擬',
+        company: 'Shanghai Smart Dog Technology Co., LTD',
+        desc: '在小城開一家屬於自己的燒烤店：制定菜單、掌控火候、雇用員工，休閒又上頭的放置經營。',
+      },
+      {
+        name: '連續黑白',
+        sub: '無限輪迴 · 策略',
+        company: 'Hainan Shanhai Heming Technology Co., Ltd',
+        desc: '陷入無限輪迴的時間線，帶領穿越者發展經濟、推動科技，改寫世界注定毀滅的結局。',
+      },
+      {
+        name: '異次元防線',
+        sub: 'Dimensional Defense · 塔防策略',
+        company: 'GOGO YOO',
+        desc: '魔法與齒輪交織的策略塔防，指尖主宰文明存續。已上線 Google Play。',
+      },
+    ],
   },
 };
 
@@ -554,6 +739,26 @@ const ja: LandingTranslations = {
     protocolBadge: '共有プロトコル',
     clientLabel: 'クライアント',
     serverLabel: 'サーバー',
+    platformsLabel: 'リリース対象プラットフォーム',
+    platforms: ['iOS', 'Android', 'Windows', 'macOS', 'Linux', 'WebGL'],
+  },
+  versus: {
+    eyebrow: '// 従来のやり方との比較',
+    title: 'ひとつの機能、2 つの作り方',
+    beforeLabel: '従来のやり方',
+    beforeItems: [
+      'メッセージ定義が 2 本 — Item.cs（クライアント）+ item.ts（サーバー）',
+      'シリアライズコードを 2 回手書き',
+      'フィールド 1 つの変更で両端を手動同期',
+      '見落とした箇所は結合時に発覚',
+    ],
+    afterLabel: 'GameFrameX',
+    afterItems: [
+      'Bag_100.proto 1 つを両端で共有',
+      'クライアント / サーバーのコードを自動生成',
+      '変更は 1 ヶ所だけ、両端が常に同期',
+      '型安全で、不整合はコンパイル時に発覚',
+    ],
   },
   engines: [
     { name: 'Unity', desc: '業界トップのエンジン、HybridCLR ホットリロード完全対応' },
@@ -603,6 +808,7 @@ const ja: LandingTranslations = {
       { title: 'サーバーソース', desc: 'クイックスタートで使用する C# ゲームサーバー。', href: 'https://github.com/GameFrameX/GameFrameX.Server' },
       { title: 'Unity クライアント docs', desc: 'クライアント統合とコンポーネントガイド。', href: '/client/unity/' },
       { title: 'ドキュメントリポジトリ', desc: 'ドキュメントソースと貢献入口。', href: 'https://github.com/AlianBlank/GameFrameX.Docs' },
+      { title: 'Admin 管理コンソール', desc: '運用管理コンソール、オンラインデモあり。', href: 'https://game.admin.web.vue.alianblank.com' },
     ],
     nextTitle: 'おすすめの次の文書',
     next: [
@@ -616,15 +822,48 @@ const ja: LandingTranslations = {
   },
   community: {
     metrics: [
-      { value: 'オープンソース', label: 'Apache-2.0 フレームワーク' },
-      { value: '2', label: 'クライアントエンジン' },
-      { value: '1', label: 'クライアントからサーバーまで言語は 1 つ' },
+      { value: '646★', label: 'メインリポジトリのスター' },
+      { value: '100+', label: 'オープンソースリポジトリ' },
+      { value: 'Apache-2.0', label: '完全オープンなライセンス' },
     ],
     ctaTitle: '3 分でゲームサーバーを起動',
     ctaSubtitle: 'GameFrameX を利用する成長中の開発者コミュニティに参加しましょう。',
     primary: '始める',
     secondary: 'GitHub で見る',
     socialTitle: 'コミュニティに参加',
+  },
+  showcase: {
+    eyebrow: '// 導入実績',
+    title: 'GameFrameX で作られたゲーム',
+    subtitle: '正式運用中のタイトル。左右にスクロールできます。',
+    prev: '左へスクロール',
+    next: '右へスクロール',
+    games: [
+      {
+        name: 'どうぶつの花屋',
+        sub: '日韓同時展開 · 経営シミュレーション',
+        company: 'GARDA PTE. LTD.',
+        desc: '花屋経営シミュレーション × 本物のお花をお届け。ゲーム内で自分の花屋を経営して、実際にお花が届きます。日本の App Store と韓国の Google Play で配信中。',
+      },
+      {
+        name: '深夜的烧烤店',
+        sub: '放置経営 · シミュレーション',
+        company: 'Shanghai Smart Dog Technology Co., LTD',
+        desc: '小さな町で自分だけの串焼き店を経営。メニューづくり、火加減、スタッフ雇用までこなす、お手軽で夢中になる放置系経営シミュレーション。',
+      },
+      {
+        name: '连续黑白',
+        sub: '無限ループ · 策略',
+        company: 'Hainan Shanhai Heming Technology Co., Ltd',
+        desc: '無限ループする時間の中で、経済を発展させ技術を進め、滅びゆく世界の結末を書き換える策略シミュレーション。',
+      },
+      {
+        name: '異次元防線',
+        sub: 'タワーディフェンス · 戦略',
+        company: 'GOGO YOO',
+        desc: '魔法と歯車が交差する戦略タワーディフェンス。Google Play で配信中。',
+      },
+    ],
   },
 };
 
@@ -690,6 +929,26 @@ const ko: LandingTranslations = {
     protocolBadge: '공유 프로토콜',
     clientLabel: '클라이언트',
     serverLabel: '서버',
+    platformsLabel: '배포 대상 플랫폼',
+    platforms: ['iOS', 'Android', 'Windows', 'macOS', 'Linux', 'WebGL'],
+  },
+  versus: {
+    eyebrow: '// 기존 방식 비교',
+    title: '하나의 기능, 두 가지 방식',
+    beforeLabel: '기존 방식',
+    beforeItems: [
+      '메시지 정의가 두 벌 — Item.cs(클라이언트) + item.ts(서버)',
+      '직렬화 코드를 두 번 손으로 작성',
+      '필드 하나 바꾸면 양쪽을 수동 동기화',
+      '놓친 곳은 연동 단계에서야 드러남',
+    ],
+    afterLabel: 'GameFrameX',
+    afterItems: [
+      'Bag_100.proto 하나로 양쪽 공유',
+      '클라이언트 / 서버 코드 자동 생성',
+      '한 곳만 고치면 양쪽이 동기화',
+      '타입 안전, 불일치는 컴파일 시점에 드러남',
+    ],
   },
   engines: [
     { name: 'Unity', desc: '업계 최고 엔진, HybridCLR 핫 리로드 완전 지원' },
@@ -739,6 +998,7 @@ const ko: LandingTranslations = {
       { title: '서버 소스', desc: '빠른 시작에서 사용하는 C# 게임 서버입니다.', href: 'https://github.com/GameFrameX/GameFrameX.Server' },
       { title: 'Unity 클라이언트 문서', desc: '클라이언트 통합과 컴포넌트 가이드입니다.', href: '/client/unity/' },
       { title: '문서 저장소', desc: '문서 소스와 기여 진입점입니다.', href: 'https://github.com/AlianBlank/GameFrameX.Docs' },
+      { title: 'Admin 관리 콘솔', desc: '운영 관리 콘솔, 온라인 데모 제공.', href: 'https://game.admin.web.vue.alianblank.com' },
     ],
     nextTitle: '추천 문서',
     next: [
@@ -752,15 +1012,48 @@ const ko: LandingTranslations = {
   },
   community: {
     metrics: [
-      { value: '오픈소스', label: 'Apache-2.0 프레임워크' },
-      { value: '2', label: '클라이언트 엔진' },
-      { value: '1', label: '클라이언트부터 서버까지 하나의 언어' },
+      { value: '646★', label: '메인 저장소 스타' },
+      { value: '100+', label: '오픈소스 저장소' },
+      { value: 'Apache-2.0', label: '완전한 오픈소스 라이선스' },
     ],
     ctaTitle: '3 분 안에 게임 서버 시작하기',
     ctaSubtitle: 'GameFrameX를 사용하는 성장하는 개발자 커뮤니티에 참여하세요.',
     primary: '시작하기',
     secondary: 'GitHub에서 보기',
     socialTitle: '커뮤니티 참여',
+  },
+  showcase: {
+    eyebrow: '// 실제 프로젝트',
+    title: 'GameFrameX로 만든 게임',
+    subtitle: '정식 서비스 중인 게임들. 좌우로 스크롤해 보세요.',
+    prev: '왼쪽으로 스크롤',
+    next: '오른쪽으로 스크롤',
+    games: [
+      {
+        name: '애니멀 가든 · どうぶつの花屋',
+        sub: '한일 동시 출시 · 경영 시뮬레이션',
+        company: 'GARDA PTE. LTD.',
+        desc: '꽃집 경영 시뮬레이션 × 진짜 꽃다발 배달. 게임에서 꽃집을 운영하고 실제 꽃다발을 주문할 수 있습니다. 일본 App Store와 한국 Google Play에서 서비스 중.',
+      },
+      {
+        name: '深夜的烧烤店',
+        sub: '방치형 · 경영 시뮬레이션',
+        company: 'Shanghai Smart Dog Technology Co., LTD',
+        desc: '조용한 작은 마을에서 나만의 꼬치 구이 가게를 경영하는 힐링 방치형 시뮬레이션.',
+      },
+      {
+        name: '连续黑白',
+        sub: '무한 루프 · 전략',
+        company: 'Hainan Shanhai Heming Technology Co., Ltd',
+        desc: '무한히 반복되는 시간 속에서 경제를 일으키고 기술을 발전시켜, 멸망으로 정해진 세계의 운명을 바꾸는 전략 게임.',
+      },
+      {
+        name: '异次元防线',
+        sub: 'Dimensional Defense · 타워 디펜스',
+        company: 'GOGO YOO',
+        desc: '마법과 기어가 어우러진 전략 타워 디펜스. Google Play 출시.',
+      },
+    ],
   },
 };
 

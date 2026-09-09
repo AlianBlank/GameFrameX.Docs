@@ -130,6 +130,17 @@ export default function StackProof() {
         ))}
       </div>
 
+      <p className="rp-stack__platforms">
+        <span className="rp-stack__platforms-label">
+          {stack.platformsLabel}
+        </span>
+        {stack.platforms.map((platform) => (
+          <span key={platform} className="rp-stack__platform">
+            {platform}
+          </span>
+        ))}
+      </p>
+
       <div className="rp-stack__code">
         <div className="rp-stack__end">
           <span className="rp-stack__role rp-stack__role--proto">

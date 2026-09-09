@@ -1,0 +1,109 @@
+/* ===== Before / After versus section ===== */
+
+.rp-versus {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.rp-versus__col {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 20px 22px;
+  border-radius: 12px;
+}
+
+.rp-versus__col--before {
+  border: 1px solid var(--rp-c-divider, rgba(60, 60, 67, 0.12));
+  background: var(--rp-c-bg);
+}
+
+.rp-versus__col--after {
+  border: 1px solid var(--rp-c-brand);
+  background: var(--rp-c-brand-dimm);
+}
+
+.rp-versus__tag {
+  font-family: var(--rp-font-mono, ui-monospace, 'SF Mono', 'Cascadia Code', Menlo, Consolas, monospace);
+  font-size: 10.5px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.rp-versus__col--before .rp-versus__tag {
+  color: var(--rp-c-text-3);
+}
+
+.rp-versus__col--after .rp-versus__tag {
+  color: var(--rp-c-brand);
+}
+
+.rp-versus__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.rp-versus__item {
+  display: flex;
+  gap: 9px;
+  font-size: 13.5px;
+  line-height: 1.6;
+  color: var(--rp-c-text-2);
+}
+
+.rp-versus__col--after .rp-versus__item {
+  color: var(--rp-c-text-1);
+}
+
+.rp-versus__mark {
+  flex-shrink: 0;
+  font-size: 12.5px;
+  font-weight: 700;
+  line-height: 1.7;
+}
+
+.rp-versus__col--before .rp-versus__mark {
+  color: #cf7069;
+}
+
+.rp-versus__col--after .rp-versus__mark {
+  color: #17a589;
+}
+
+.rp-versus__badge {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 1;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-family: var(--rp-font-mono, ui-monospace, 'SF Mono', 'Cascadia Code', Menlo, Consolas, monospace);
+  font-size: 11.5px;
+  font-weight: 700;
+  font-style: italic;
+  color: var(--rp-c-text-2);
+  background: var(--rp-c-bg);
+  border: 1px solid var(--rp-c-divider, rgba(60, 60, 67, 0.15));
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+}
+
+@media (max-width: 860px) {
+  .rp-versus {
+    grid-template-columns: 1fr;
+  }
+
+  /* Stacked columns read top-to-bottom; the badge would straddle card content */
+  .rp-versus__badge {
+    display: none;
+  }
+}
