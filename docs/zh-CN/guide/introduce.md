@@ -53,9 +53,10 @@ MongoDB 自动存档、Docker 一键部署、自带管理后台网页（看数�
 
 | 游戏名称 | 上线渠道 | 上线时间 |
 |:---|:---|:---|
-| 深夜的烧烤店 | [TapTap](https://www.taptap.cn/app/384964) | 2024-04-15 |
-| 连续黑白 | 抖音、快手、支付宝、鸿蒙、TapTap、iOS 等 | 2024-11 |
+| 深夜的烧烤店 | [TapTap](https://www.taptap.cn/app/384964)、[App Store](https://apps.apple.com/cn/app/id6695731648)、[Google Play](https://play.google.com/store/apps/details?id=com.smartdog.bbq) | 2024-04-15 |
+| 连续黑白 | 抖音、快手、支付宝、鸿蒙小游戏、[TapTap](https://www.taptap.cn/app/834077)、[App Store](https://apps.apple.com/cn/app/id6767831562) 等 | 2024-11 |
 | 异次元防线（Dimensional Defense） | [Google Play](https://play.google.com/store/apps/details?id=com.yjbwz.app.game) | 2026 |
+| 动物花店（どうぶつの花屋 / 애니멀 가든）· 深圳市天苻科技 | [App Store（日本）](https://apps.apple.com/jp/app/id6754603435)、[Google Play（韩国）](https://play.google.com/store/apps/details?id=com.dwjp.gp) | 2026-01 |
 
 ## 里面都有什么技术？
 
