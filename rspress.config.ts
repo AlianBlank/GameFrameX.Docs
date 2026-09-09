@@ -112,7 +112,7 @@ export default defineConfig({
 
   themeConfig: {
     footer: {
-      message: `<a href="https://github.com/GameFrameX/GameFrameX/blob/main/LICENSE.md">Apache License</a>. Copyright © 2019-${new Date().getFullYear()} <a href="https://github.com/AlianBlank">Blank</a>`,
+      message: `<a href="https://github.com/GameFrameX/GameFrameX/blob/main/LICENSE.md">Apache License</a>. Copyright © 2019-${new Date().getFullYear()} <a href="https://github.com/AlianBlank">Blank</a>  <a href="https://github.com/GameFrameX">GameFrameX Team</a>`,
     },
     socialLinks: [
       {
