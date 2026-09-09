@@ -1,73 +1,165 @@
-.rp-features {
+/* ===== Feature cards ===== */
+
+.rp-features2 {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 20px;
-  max-width: 960px;
-  margin: 0 auto;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
 }
 
-.rp-features__card {
-  border-radius: 16px;
-  padding: 28px 24px;
-  background: var(--rp-c-bg-soft);
-  border: 1px solid var(--rp-c-divider);
-  text-align: left;
-  transition: transform 0.3s, box-shadow 0.3s, border-color 0.3s;
+.rp-features2__card {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 22px;
+  border: 1px solid var(--rp-c-divider, rgba(60, 60, 67, 0.12));
+  border-radius: 12px;
+  background: var(--rp-c-bg);
 }
 
-.rp-features__card:hover {
-  border-color: var(--rp-c-brand);
-  transform: translateY(-4px);
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+.rp-features2__icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 9px;
+  display: grid;
+  place-items: center;
+  color: var(--rp-c-brand);
+  background: var(--rp-c-brand-dimm);
 }
 
-.rp-features__icon {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  min-width: 3rem;
-  min-height: 3rem;
-  font-size: 1.5rem;
-  margin-bottom: 12px;
-  background-color: var(--rp-c-bg);
-  border: 3px solid var(--rp-c-divider-light);
-  border-radius: 1rem;
+.rp-features2__svg {
+  width: 20px;
+  height: 20px;
 }
 
-.rp-features__title {
-  font-size: 18px;
+.rp-features2__title {
+  margin: 0;
+  font-size: 16.5px;
   font-weight: 700;
-  margin: 0 0 8px;
   color: var(--rp-c-text-1);
 }
 
-.rp-features__detail {
-  font-size: 14px;
-  line-height: 1.6;
+.rp-features2__pain {
   margin: 0;
+  padding-left: 10px;
+  border-left: 2px solid var(--rp-c-divider, rgba(60, 60, 67, 0.2));
+  font-size: 13.5px;
+  line-height: 1.65;
+  color: var(--rp-c-text-3);
+}
+
+.rp-features2__gain {
+  margin: 0;
+  padding-left: 10px;
+  border-left: 2px solid var(--rp-c-brand);
+  font-size: 14px;
+  line-height: 1.65;
+  color: var(--rp-c-text-1);
+}
+
+/* ===== Progressive architecture stepper ===== */
+
+.rp-arch2 {
+  margin-top: 48px;
+}
+
+.rp-arch2__title {
+  margin: 0 0 6px;
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--rp-c-text-1);
+}
+
+.rp-arch2__sub {
+  margin: 0 0 20px;
+  font-size: 14.5px;
+  line-height: 1.6;
   color: var(--rp-c-text-2);
 }
 
-@media (max-width: 768px) {
-  .rp-features {
-    grid-template-columns: 1fr;
-  }
+.rp-arch2__steps {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
 }
 
-@media (max-width: 640px) {
-  .rp-features {
-    gap: 12px;
+.rp-arch2__step {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 16px 18px;
+  border: 1px solid var(--rp-c-divider, rgba(60, 60, 67, 0.12));
+  border-radius: 10px;
+  background: var(--rp-c-bg);
+}
+
+/* arrows between steps — the phases are a real sequence */
+.rp-arch2__step:not(:last-child)::after {
+  content: '→';
+  position: absolute;
+  right: -16px;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 1;
+  color: var(--rp-c-brand);
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.rp-arch2__audience {
+  font-family: var(--rp-font-mono, ui-monospace, 'SF Mono', 'Cascadia Code', Menlo, Consolas, monospace);
+  font-size: 10.5px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--rp-c-brand);
+}
+
+.rp-arch2__name {
+  font-size: 15.5px;
+  font-weight: 700;
+  color: var(--rp-c-text-1);
+}
+
+.rp-arch2__caps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.rp-arch2__cap {
+  font-family: var(--rp-font-mono, ui-monospace, 'SF Mono', 'Cascadia Code', Menlo, Consolas, monospace);
+  font-size: 11.5px;
+  padding: 2px 7px;
+  border-radius: 4px;
+  border: 1px solid var(--rp-c-divider, rgba(60, 60, 67, 0.12));
+  color: var(--rp-c-text-2);
+}
+
+.rp-arch2__baseline {
+  margin: 18px 0 0;
+  text-align: center;
+  font-family: var(--rp-font-mono, ui-monospace, 'SF Mono', 'Cascadia Code', Menlo, Consolas, monospace);
+  font-size: 12.5px;
+  color: var(--rp-c-text-3);
+}
+
+@media (max-width: 860px) {
+  .rp-features2 {
+    grid-template-columns: 1fr;
   }
 
-  .rp-features__card {
-    padding: 20px 16px;
+  .rp-arch2__steps {
+    grid-template-columns: 1fr;
   }
 
-  .rp-features__title {
-    font-size: 16px;
-  }
-
-  .rp-features__detail {
-    font-size: 13px;
+  .rp-arch2__step:not(:last-child)::after {
+    content: '↓';
+    right: 50%;
+    top: auto;
+    bottom: -15px;
+    transform: translateX(50%);
   }
 }

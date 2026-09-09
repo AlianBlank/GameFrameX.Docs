@@ -1,125 +1,479 @@
-.rp-hero {
-  max-width: 72rem;
+/* ===== Hero band — blueprint field ===== */
+
+.rp-hero2 {
+  /* light (drafting paper) */
+  --rp-hero2-band-bg: linear-gradient(180deg, #e9f2fb 0%, #f4f9fd 100%);
+  --rp-hero2-band-grid: rgba(26, 111, 175, 0.07);
+  --rp-hero2-line: rgba(26, 111, 175, 0.18);
+  --rp-hero2-panel: rgba(255, 255, 255, 0.75);
+  --rp-hero2-panel-line: rgba(26, 111, 175, 0.35);
+  --rp-hero2-wire-engine: #17a589;
+  --rp-hero2-wire-server: #1a6faf;
+  --rp-hero2-node-bg: rgba(255, 255, 255, 0.85);
+
+  background:
+    linear-gradient(var(--rp-hero2-band-grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--rp-hero2-band-grid) 1px, transparent 1px),
+    var(--rp-hero2-band-bg);
+  background-size: 32px 32px, 32px 32px, auto;
+  border-bottom: 1px solid var(--rp-hero2-line);
+}
+
+html.dark .rp-hero2 {
+  /* dark (deep navy field) */
+  --rp-hero2-band-bg: linear-gradient(180deg, #0a1a2c 0%, #0d2137 100%);
+  --rp-hero2-band-grid: rgba(65, 177, 228, 0.08);
+  --rp-hero2-line: rgba(65, 177, 228, 0.22);
+  --rp-hero2-panel: rgba(13, 33, 55, 0.65);
+  --rp-hero2-panel-line: rgba(65, 177, 228, 0.4);
+  --rp-hero2-wire-engine: #35c4a0;
+  --rp-hero2-wire-server: #41b1e4;
+  --rp-hero2-node-bg: rgba(10, 26, 44, 0.85);
+}
+
+.rp-hero2__inner {
+  max-width: 1152px;
   margin: 0 auto;
-  padding: 6rem 2rem 2rem;
-  text-align: center;
+  padding: 72px 24px 80px;
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+  gap: 48px;
+  align-items: center;
+}
+
+/* --- copy column --- */
+
+.rp-hero2__copy {
   display: flex;
   flex-direction: column;
-  align-items: center;
-  gap: 1.5rem;
+  align-items: flex-start;
+  gap: 18px;
+  min-width: 0;
 }
 
-.rp-hero__name {
-  font-size: 3rem;
-  font-weight: 600;
-  line-height: 1.2;
+.rp-hero2__eyebrow {
   margin: 0;
-  background: var(--rp-home-hero-name-background);
-  background-clip: text;
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
+  font-family: var(--rp-font-mono, ui-monospace, 'SF Mono', 'Cascadia Code', Menlo, Consolas, monospace);
+  font-size: 13px;
+  letter-spacing: 0.08em;
+  color: var(--rp-c-brand);
 }
 
-.rp-hero__text {
-  font-size: 3.5rem;
-  font-weight: 600;
-  line-height: 1.2;
-  max-width: 960px;
+.rp-hero2__title {
   margin: 0;
+  font-size: clamp(2rem, 1.4rem + 2.8vw, 3rem);
+  font-weight: 800;
+  line-height: 1.18;
+  letter-spacing: -0.02em;
+  color: var(--rp-c-text-1);
   overflow-wrap: anywhere;
-  background: -webkit-linear-gradient(-45deg, #e43498 5%, #5ad7dd 15%);
-  background-clip: text;
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
+  text-wrap: balance;
 }
 
-.rp-hero__tagline {
-  color: var(--rp-c-text-2);
-  font-size: 1.125rem;
-  max-width: 760px;
+.rp-hero2__tagline {
   margin: 0;
-  line-height: 1.6;
+  font-size: 17px;
+  line-height: 1.7;
+  color: var(--rp-c-text-2);
+  max-width: 34em;
 }
 
-.rp-hero__actions {
+.rp-hero2__actions {
   display: flex;
-  justify-content: center;
   flex-wrap: wrap;
-  gap: 1.25rem;
-  margin-top: 0.5rem;
+  gap: 14px;
+  margin-top: 6px;
 }
 
-.rp-hero__btn {
+.rp-hero2__btn {
   display: inline-flex;
   align-items: center;
-  padding: 12px 28px;
+  padding: 11px 24px;
   border-radius: 8px;
   font-size: 16px;
   font-weight: 600;
   text-decoration: none;
-  transition: all 0.2s;
+  transition: transform 0.2s ease, background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
 }
 
-.rp-hero__btn--brand {
+.rp-hero2__btn:focus-visible {
+  outline: 2px solid var(--rp-c-brand);
+  outline-offset: 2px;
+}
+
+.rp-hero2__btn--brand {
   background: var(--rp-c-brand);
   color: #fff;
 }
 
-.rp-hero__btn--brand:hover {
-  opacity: 0.9;
+.rp-hero2__btn--brand:hover {
+  background: var(--rp-c-brand-dark);
   transform: translateY(-2px);
 }
 
-.rp-hero__btn--alt {
-  background: var(--rp-c-bg);
+.rp-hero2__btn--alt {
+  background: transparent;
   color: var(--rp-c-text-1);
-  border: 1px solid var(--rp-c-divider);
+  border: 1px solid var(--rp-hero2-panel-line);
 }
 
-.rp-hero__btn--alt:hover {
+.rp-hero2__btn--alt:hover {
   border-color: var(--rp-c-brand);
   color: var(--rp-c-brand);
   transform: translateY(-2px);
 }
 
-@media (max-width: 768px) {
-  .rp-hero {
-    padding: 4rem 1.5rem 1.5rem;
-  }
+.rp-hero2__paths {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-top: 10px;
+  font-family: var(--rp-font-mono, ui-monospace, 'SF Mono', 'Cascadia Code', Menlo, Consolas, monospace);
+  font-size: 13px;
+}
 
-  .rp-hero__name {
-    font-size: 2.25rem;
-  }
+.rp-hero2__paths-label {
+  color: var(--rp-c-text-3);
+  margin-right: 2px;
+}
 
-  .rp-hero__text {
-    font-size: 2.25rem;
-  }
+.rp-hero2__path {
+  color: var(--rp-c-text-2);
+  text-decoration: none;
+  border-bottom: 1px solid transparent;
+  padding-bottom: 1px;
+}
 
-  .rp-hero__actions {
-    flex-direction: column;
-    width: 100%;
-    max-width: 360px;
+.rp-hero2__path:hover {
+  color: var(--rp-c-brand);
+  border-bottom-color: currentColor;
+}
+
+.rp-hero2__path:focus-visible {
+  outline: 2px solid var(--rp-c-brand);
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
+.rp-hero2__sep {
+  color: var(--rp-c-text-3);
+  opacity: 0.6;
+}
+
+/* --- protocol bus diagram --- */
+
+.rp-hero2__stage {
+  position: relative;
+  border: 1px solid var(--rp-hero2-panel-line);
+  border-radius: 14px;
+  padding: 22px 18px 16px;
+  background:
+    linear-gradient(var(--rp-hero2-band-grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--rp-hero2-band-grid) 1px, transparent 1px);
+  background-size: 24px 24px;
+  background-color: var(--rp-hero2-panel);
+}
+
+.rp-bus {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  gap: 0 14px;
+  align-items: center;
+}
+
+.rp-bus__side {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.rp-bus__side--engines .rp-bus__row {
+  justify-content: flex-start;
+}
+
+.rp-bus__side--servers .rp-bus__row {
+  justify-content: flex-end;
+}
+
+.rp-bus__side-label {
+  font-family: var(--rp-font-mono, ui-monospace, 'SF Mono', 'Cascadia Code', Menlo, Consolas, monospace);
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--rp-c-text-3);
+}
+
+.rp-bus__side--engines .rp-bus__side-label {
+  text-align: left;
+}
+
+.rp-bus__side--servers .rp-bus__side-label {
+  text-align: right;
+}
+
+.rp-bus__row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 38px;
+}
+
+.rp-bus__node {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 10px;
+  border-radius: 7px;
+  border: 1px solid var(--rp-hero2-line);
+  background: var(--rp-hero2-node-bg);
+  white-space: nowrap;
+}
+
+.rp-bus__node--engine {
+  color: var(--rp-hero2-wire-engine);
+}
+
+.rp-bus__node--server {
+  color: var(--rp-hero2-wire-server);
+}
+
+.rp-bus__name {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--rp-c-text-1);
+}
+
+.rp-bus__logo {
+  width: 18px;
+  height: 18px;
+  object-fit: contain;
+  display: block;
+}
+
+.rp-bus__icon {
+  width: 16px;
+  height: 16px;
+  display: block;
+  flex-shrink: 0;
+}
+
+.rp-bus__wire {
+  position: relative;
+  flex: 1;
+  min-width: 20px;
+  height: 2px;
+  border-radius: 1px;
+}
+
+.rp-bus__wire--engine {
+  background: linear-gradient(90deg, transparent, var(--rp-hero2-wire-engine));
+}
+
+.rp-bus__side--servers .rp-bus__wire--server {
+  background: linear-gradient(90deg, var(--rp-hero2-wire-server), transparent);
+}
+
+.rp-bus__packet {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  width: 6px;
+  height: 6px;
+  margin-top: -3px;
+  border-radius: 50%;
+  opacity: 0;
+}
+
+.rp-bus__packet--req {
+  background: var(--rp-hero2-wire-server);
+  box-shadow: 0 0 6px var(--rp-hero2-wire-server);
+  animation: rp-bus-travel-right 3.4s linear infinite;
+  animation-delay: calc(var(--row, 0) * 0.55s + 0.2s);
+}
+
+.rp-bus__side--engines .rp-bus__packet--req {
+  background: var(--rp-hero2-wire-engine);
+  box-shadow: 0 0 6px var(--rp-hero2-wire-engine);
+}
+
+.rp-bus__packet--resp {
+  background: var(--rp-hero2-wire-engine);
+  box-shadow: 0 0 6px var(--rp-hero2-wire-engine);
+  animation: rp-bus-travel-left 3.4s linear infinite;
+  animation-delay: calc(var(--row, 0) * 0.55s + 1.7s);
+}
+
+.rp-bus__side--servers .rp-bus__packet--resp {
+  background: var(--rp-hero2-wire-server);
+  box-shadow: 0 0 6px var(--rp-hero2-wire-server);
+}
+
+@keyframes rp-bus-travel-right {
+  0% {
+    left: 0;
+    opacity: 0;
+  }
+  12% {
+    opacity: 1;
+  }
+  88% {
+    opacity: 1;
+  }
+  100% {
+    left: calc(100% - 6px);
+    opacity: 0;
   }
 }
 
-@media (max-width: 640px) {
-  .rp-hero {
-    padding: 3rem 1rem 1rem;
+@keyframes rp-bus-travel-left {
+  0% {
+    left: calc(100% - 6px);
+    opacity: 0;
+  }
+  12% {
+    opacity: 1;
+  }
+  88% {
+    opacity: 1;
+  }
+  100% {
+    left: 0;
+    opacity: 0;
+  }
+}
+
+/* --- hub card --- */
+
+.rp-bus__hub {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 0;
+}
+
+.rp-bus__card {
+  position: relative;
+  border: 1px dashed var(--rp-hero2-panel-line);
+  border-radius: 10px;
+  padding: 14px 16px 12px;
+  background: var(--rp-hero2-node-bg);
+  min-width: 208px;
+}
+
+.rp-bus__badge {
+  position: absolute;
+  top: -9px;
+  left: 12px;
+  font-family: var(--rp-font-mono, ui-monospace, 'SF Mono', 'Cascadia Code', Menlo, Consolas, monospace);
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #fff;
+  background: var(--rp-c-brand);
+  border-radius: 4px;
+  padding: 1px 7px;
+}
+
+.rp-bus__file {
+  display: block;
+  font-family: var(--rp-font-mono, ui-monospace, 'SF Mono', 'Cascadia Code', Menlo, Consolas, monospace);
+  font-size: 12px;
+  color: var(--rp-c-text-2);
+  margin-bottom: 6px;
+}
+
+.rp-bus__code {
+  margin: 0;
+  font-family: var(--rp-font-mono, ui-monospace, 'SF Mono', 'Cascadia Code', Menlo, Consolas, monospace);
+  font-size: 11.5px;
+  line-height: 1.6;
+  color: var(--rp-c-text-1);
+}
+
+.rp-bus__kw {
+  color: var(--rp-c-brand);
+}
+
+.rp-bus__type {
+  color: var(--rp-hero2-wire-engine);
+}
+
+.rp-bus__num {
+  color: var(--rp-c-text-3);
+}
+
+.rp-bus__caption {
+  margin: 0;
+  font-size: 12px;
+  color: var(--rp-c-text-3);
+  text-align: center;
+}
+
+/* --- responsive --- */
+
+@media (max-width: 1023px) {
+  .rp-hero2__inner {
+    grid-template-columns: 1fr;
+    padding: 48px 20px 56px;
+    gap: 40px;
   }
 
-  .rp-hero__name {
-    font-size: 1.75rem;
+  .rp-hero2__stage {
+    max-width: 560px;
+    width: 100%;
+    margin: 0 auto;
+  }
+}
+
+@media (max-width: 560px) {
+  .rp-hero2__actions {
+    width: 100%;
+    flex-direction: column;
   }
 
-  .rp-hero__text {
-    font-size: 1.75rem;
-  }
-
-  .rp-hero__tagline {
-    font-size: 1rem;
-  }
-
-  .rp-hero__btn {
+  .rp-hero2__btn {
     justify-content: center;
+  }
+
+  /* compact bus: keep the diagram legible on narrow screens */
+  .rp-bus {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .rp-bus__wire {
+    display: none;
+  }
+
+  .rp-bus__side {
+    gap: 8px;
+  }
+
+  .rp-bus__row {
+    min-height: 0;
+  }
+
+  .rp-bus__side--servers .rp-bus__row {
+    justify-content: flex-start;
+  }
+
+  .rp-bus__side--servers .rp-bus__side-label {
+    text-align: left;
+  }
+
+  .rp-bus__side--engines .rp-bus__row {
+    flex-wrap: wrap;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rp-bus__packet {
+    display: none;
+  }
+
+  .rp-hero2__btn {
+    transition: none;
   }
 }

@@ -1,17 +1,18 @@
 /* Global styles for Rspress */
 
+/* Brand palette — aligned with the GameFrameX logo (navy + cyan + teal) */
 :root {
-  --rp-c-brand: #18794e;
-  --rp-c-brand-light: #30a46c;
-  --rp-c-brand-dark: #299764;
-  --rp-c-brand-dimm: rgba(24, 121, 78, 0.08);
+  --rp-c-brand: #1a6faf;
+  --rp-c-brand-light: #2996d6;
+  --rp-c-brand-dark: #155a8c;
+  --rp-c-brand-dimm: rgba(41, 154, 224, 0.1);
 }
 
-[data-theme='dark'] {
-  --rp-c-brand: #3dd68c;
-  --rp-c-brand-light: #30a46c;
-  --rp-c-brand-dark: #298459;
-  --rp-c-brand-dimm: rgba(61, 214, 140, 0.08);
+html.dark {
+  --rp-c-brand: #41b1e4;
+  --rp-c-brand-light: #66c3ec;
+  --rp-c-brand-dark: #2e93c4;
+  --rp-c-brand-dimm: rgba(65, 177, 228, 0.12);
 }
 
 .rspress-logo {

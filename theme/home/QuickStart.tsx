@@ -67,14 +67,27 @@ export default function QuickStart() {
       ref={ref}
       className={`rp-landing-section ${isVisible ? 'rp-landing--visible' : ''}`}
     >
-      <h2 className="rp-landing-section__title">{t.title}</h2>
-      <p className="rp-landing-section__subtitle">{t.subtitle}</p>
+      <header className="rp-l-head">
+        <p className="rp-l-eyebrow">{t.eyebrow}</p>
+        <h2 className="rp-l-title">{t.title}</h2>
+        <p className="rp-l-sub">{t.subtitle}</p>
+      </header>
+
+      <div className="rp-quickstart__prereqs">
+        <span className="rp-quickstart__prereqs-label">{t.prerequisitesTitle}</span>
+        <ul className="rp-quickstart__chips">
+          {t.prerequisites.map((item) => (
+            <li key={item} className="rp-quickstart__chip">{item}</li>
+          ))}
+        </ul>
+      </div>
+
       <div className="rp-quickstart">
         <TerminalPanel label={t.sourceLabel} lines={t.sourceLines} copyLabel={t.copy} copiedLabel={t.copied} />
         <TerminalPanel label={t.dockerLabel} lines={t.dockerLines} copyLabel={t.copy} copiedLabel={t.copied} />
       </div>
       <div className="rp-quickstart__guide">
-        <a href={`/${lang}/guide/start`}>{t.guideText}</a>
+        <a href={`/${lang}/guide/start`}>{t.guideText} →</a>
       </div>
     </section>
   );

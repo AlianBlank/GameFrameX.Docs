@@ -1,0 +1,196 @@
+/* ===== Metrics strip ===== */
+
+.rp-community__metrics {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px 0;
+  margin-bottom: 40px;
+}
+
+.rp-community__metric {
+  position: relative;
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  padding: 0 28px;
+}
+
+.rp-community__metric-sep {
+  position: absolute;
+  top: 50%;
+  right: -1px;
+  transform: translateY(-50%);
+  width: 1px;
+  height: 28px;
+  background: var(--rp-c-divider, rgba(60, 60, 67, 0.12));
+}
+
+.rp-community__metric:last-child .rp-community__metric-sep {
+  display: none;
+}
+
+.rp-community__metric-value {
+  font-family: var(--rp-font-mono, ui-monospace, 'SF Mono', 'Cascadia Code', Menlo, Consolas, monospace);
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--rp-c-brand);
+}
+
+.rp-community__metric-label {
+  font-size: 13px;
+  color: var(--rp-c-text-2);
+}
+
+/* ===== CTA band — navy blueprint field ===== */
+
+.rp-community__band {
+  --rp-cta-bg: linear-gradient(180deg, #0a1a2c 0%, #0d2137 100%);
+  --rp-cta-grid: rgba(65, 177, 228, 0.08);
+  --rp-cta-line: rgba(65, 177, 228, 0.25);
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+  padding: 48px 24px;
+  border: 1px solid var(--rp-cta-line);
+  border-radius: 16px;
+  text-align: center;
+  background:
+    linear-gradient(var(--rp-cta-grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--rp-cta-grid) 1px, transparent 1px),
+    var(--rp-cta-bg);
+  background-size: 32px 32px, 32px 32px, auto;
+}
+
+.rp-community__title {
+  margin: 0;
+  font-size: clamp(1.35rem, 1.05rem + 1.2vw, 1.8rem);
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  color: #e8f1f8;
+}
+
+.rp-community__subtitle {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.6;
+  color: #a9c3d8;
+}
+
+.rp-community__actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 14px;
+}
+
+.rp-community__btn {
+  display: inline-flex;
+  align-items: center;
+  padding: 11px 24px;
+  border-radius: 8px;
+  font-size: 15.5px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: transform 0.2s ease, background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.rp-community__btn:focus-visible {
+  outline: 2px solid #41b1e4;
+  outline-offset: 2px;
+}
+
+.rp-community__btn--primary {
+  background: #41b1e4;
+  color: #06121f;
+}
+
+.rp-community__btn--primary:hover {
+  background: #66c3ec;
+  transform: translateY(-2px);
+}
+
+.rp-community__btn--ghost {
+  background: transparent;
+  color: #e8f1f8;
+  border: 1px solid var(--rp-cta-line);
+}
+
+.rp-community__btn--ghost:hover {
+  border-color: #41b1e4;
+  color: #41b1e4;
+  transform: translateY(-2px);
+}
+
+/* --- social chips --- */
+
+.rp-community__social {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 8px;
+}
+
+.rp-community__social-label {
+  font-family: var(--rp-font-mono, ui-monospace, 'SF Mono', 'Cascadia Code', Menlo, Consolas, monospace);
+  font-size: 12px;
+  letter-spacing: 0.1em;
+  color: #7d9ab5;
+}
+
+.rp-community__social-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--rp-cta-line);
+  color: #cfe1ef;
+  font-size: 13px;
+  text-decoration: none;
+  transition: border-color 0.2s ease, color 0.2s ease;
+}
+
+.rp-community__social-link:hover {
+  border-color: #41b1e4;
+  color: #41b1e4;
+}
+
+.rp-community__social-link:focus-visible {
+  outline: 2px solid #41b1e4;
+  outline-offset: 2px;
+}
+
+.rp-community__social-icon {
+  width: 12px;
+  height: 12px;
+}
+
+@media (max-width: 640px) {
+  .rp-community__metric {
+    padding: 0 14px;
+  }
+
+  .rp-community__band {
+    padding: 36px 18px;
+  }
+
+  .rp-community__actions {
+    width: 100%;
+    flex-direction: column;
+  }
+
+  .rp-community__btn {
+    justify-content: center;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rp-community__btn {
+    transition: none;
+  }
+}

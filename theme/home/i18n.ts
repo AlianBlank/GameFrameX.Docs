@@ -1,35 +1,30 @@
 export interface LandingTranslations {
   hero: {
-    name: string;
-    text: string;
+    eyebrow: string;
+    title: string;
     tagline: string;
-    actions: { theme: string; text: string; link: string }[];
+    actions: { theme: 'brand' | 'alt'; text: string; link: string }[];
+    pathsLabel: string;
+    paths: { text: string; href: string }[];
+    busTitle: string;
+    busLabel: string;
+    busCaption: string;
+    enginesLabel: string;
+    serversLabel: string;
+  };
+  featuresSection: {
+    eyebrow: string;
+    title: string;
+    architectureTitle: string;
+    architectureSubtitle: string;
   };
   features: {
-    icon: string;
-    title: string;
-    details: string;
+    icon: 'link' | 'signal' | 'ruler';
+    question: string;
+    pain: string;
+    gain: string;
   }[];
-  startPaths: {
-    title: string;
-    subtitle: string;
-    action: string;
-    paths: {
-      title: string;
-      desc: string;
-      href: string;
-    }[];
-  };
-  codeDemo: {
-    title: string;
-    subtitle: string;
-    protocolBadge: string;
-    clientLabel: string;
-    serverLabel: string;
-  };
-  progressiveArchitecture: {
-    title: string;
-    subtitle: string;
+  architecture: {
     phases: {
       title: string;
       audience: string;
@@ -37,23 +32,21 @@ export interface LandingTranslations {
     }[];
     baseline: string;
   };
-  engineGrid: {
+  stack: {
+    eyebrow: string;
     title: string;
     subtitle: string;
-    engines: { name: string; desc: string }[];
+    protocolBadge: string;
+    clientLabel: string;
+    serverLabel: string;
   };
-  useCases: {
-    title: string;
-    cases: {
-      icon: string;
-      title: string;
-      bullets: string[];
-    }[];
-    metrics: { value: string; label: string }[];
-  };
+  engines: { name: string; desc: string }[];
   quickStart: {
+    eyebrow: string;
     title: string;
     subtitle: string;
+    prerequisitesTitle: string;
+    prerequisites: string[];
     sourceLabel: string;
     dockerLabel: string;
     sourceLines: { text: string; isComment: boolean }[];
@@ -62,11 +55,10 @@ export interface LandingTranslations {
     copied: string;
     guideText: string;
   };
-  technicalFacts: {
+  ecosystem: {
+    eyebrow: string;
     title: string;
     subtitle: string;
-    prerequisitesTitle: string;
-    prerequisites: string[];
     repositoriesTitle: string;
     repositories: {
       title: string;
@@ -80,52 +72,54 @@ export interface LandingTranslations {
       href: string;
     }[];
   };
-  cta: {
-    title: string;
-    subtitle: string;
+  community: {
+    metrics: { value: string; label: string }[];
+    ctaTitle: string;
+    ctaSubtitle: string;
     primary: string;
     secondary: string;
+    socialTitle: string;
   };
 }
 
 const en: LandingTranslations = {
   hero: {
-    name: 'Game Frame X',
-    text: 'Unified C# Stack, Focused on Great Games',
-    tagline: 'ProtoBuf-Driven · Unified Conventions · Progressive Architecture',
+    eyebrow: '// unified C# game stack',
+    title: 'One C# contract. Every engine. One server.',
+    tagline:
+      "Don't want to learn another backend language — or maintain two copies of your protocol — just to add multiplayer? One C# contract, ProtoBuf codegen for both ends, from solo prototype to live operations.",
     actions: [
-      { theme: 'brand', text: 'Get Started', link: '/en/client/unity/' },
-      { theme: 'alt', text: 'Architecture', link: '/en/server/' },
+      { theme: 'brand', text: 'Quick Start', link: '/client/unity/' },
+      { theme: 'alt', text: 'Server Guide', link: '/server/' },
     ],
+    pathsLabel: 'Docs',
+    paths: [
+      { text: 'Unity Client', href: '/client/unity/' },
+      { text: 'Server', href: '/server/' },
+      { text: 'ProtoBuf', href: '/protobuf/' },
+      { text: 'Config', href: '/config/' },
+      { text: 'Docker', href: '/docker/' },
+      { text: 'Tools', href: '/tools/' },
+    ],
+    busTitle: '.proto',
+    busLabel: 'Shared Protocol',
+    busCaption: 'One definition — generated for both ends.',
+    enginesLabel: 'Client Engines',
+    serversLabel: 'Server Side',
+  },
+  featuresSection: {
+    eyebrow: '// why gameframex',
+    title: 'Three unifications, one stack',
+    architectureTitle: 'Progressive Architecture',
+    architectureSubtitle:
+      'From solo prototype to live operations — the same framework grows with your game.',
   },
   features: [
-    { icon: '🔗', title: 'Unified Language: C#', details: 'Client and server share the same C# language and ecosystem. Know C#? You can build full-stack games. No context switching.' },
-    { icon: '📡', title: 'Unified Protocol: ProtoBuf', details: 'Protocol definitions are documentation. Auto-generate code for both ends, type-safe and forward-compatible. No hand-written serialization, no duplicate code.' },
-    { icon: '📐', title: 'Unified Conventions', details: 'Strong conventions for directory structure, naming, and message patterns. One developer or ten — consistent code style, instant onboarding.' },
+    { icon: 'link', question: 'Learn another backend just to add multiplayer?', pain: 'In a typical stack the client is C# while the server is Node, Go, or Java — two languages, two ecosystems, two toolchains, and every task pays that tax twice.', gain: 'GameFrameX speaks C# on both ends. If you know C#, you can build the whole game — no context switching.' },
+    { icon: 'signal', question: 'One field change, three places to update?', pain: 'A message class on the client, another on the server, serialization hand-written twice. Fields are synced by hand, and the spot you miss becomes a bug found during live integration.', gain: 'Define once in .proto, generate both ends — type-safe, forward-compatible, and the protocol doubles as documentation.' },
+    { icon: 'ruler', question: 'Will the code still read itself at developer #10?', pain: 'Without conventions, every feature lands in a different structure, naming style, and message pattern. Onboarding runs on folklore instead of docs.', gain: 'Directory, naming, and message patterns are enforced. One developer or ten — the same code style, and new hires plug in on day one.' },
   ],
-  startPaths: {
-    title: 'Choose Your Starting Point',
-    subtitle: 'Jump into the documentation path that matches your role.',
-    action: 'Open',
-    paths: [
-      { title: 'Unity Client', desc: 'Integrate GameFrameX components into a Unity project.', href: '/client/unity/' },
-      { title: 'Server', desc: 'Start the C# game server and understand launch options.', href: '/server/' },
-      { title: 'Protobuf', desc: 'Learn the shared protocol workflow and message design.', href: '/protobuf/' },
-      { title: 'Config', desc: 'Use the LuBan-based configuration pipeline.', href: '/config/' },
-      { title: 'Docker', desc: 'Build, publish, and deploy services with containers.', href: '/docker/' },
-      { title: 'Tools', desc: 'Use protocol export and supporting development tools.', href: '/tools/' },
-    ],
-  },
-  codeDemo: {
-    title: 'Define Once, Generate Both Ends',
-    subtitle: 'Client and server share the same language and protocol definitions — no context switching.',
-    protocolBadge: 'Shared Protocol',
-    clientLabel: 'Client',
-    serverLabel: 'Server',
-  },
-  progressiveArchitecture: {
-    title: 'Progressive Architecture',
-    subtitle: 'From solo prototype to live service — the same framework grows with your game.',
+  architecture: {
     phases: [
       {
         title: 'Solo Prototype',
@@ -143,46 +137,26 @@ const en: LandingTranslations = {
         capabilities: ['+ Docker', '+ Hot Reload', '+ DevOps Tools'],
       },
     ],
-    baseline: 'Always the same: C# + ProtoBuf + Strong Conventions',
+    baseline: 'Always the same: C# + ProtoBuf + strong conventions',
   },
-  engineGrid: {
-    title: 'Multi-Engine Support',
-    subtitle: 'Choose your engine. The server stays the same.',
-    engines: [
-      { name: 'Unity', desc: 'Industry-leading engine with full HybridCLR hot reload support' },
-      { name: 'Godot', desc: 'Open-source engine with growing C# ecosystem' },
-      { name: 'LayaBox', desc: 'Web-first engine for cross-platform browser games' },
-      { name: 'Cocos Creator', desc: 'Lightweight engine dominant in the mini-game market' },
-    ],
+  stack: {
+    eyebrow: '// multi-engine · one protocol',
+    title: 'Define Once, Generate Both Ends',
+    subtitle: 'Pick the engine you know — the server stays the same.',
+    protocolBadge: 'Shared Protocol',
+    clientLabel: 'Client',
+    serverLabel: 'Server',
   },
-  useCases: {
-    title: 'Built for Every Stage',
-    cases: [
-      {
-        icon: '🎮',
-        title: 'Game Development Learners',
-        bullets: ['Learn C# full-stack game dev', 'Practice with multiple engines', 'Progressive learning curve'],
-      },
-      {
-        icon: '🛠️',
-        title: 'Indie Game Developers',
-        bullets: ['Handle client + server solo', 'Rapid prototyping', 'Low-cost deployment'],
-      },
-      {
-        icon: '👥',
-        title: 'Small Teams',
-        bullets: ['Unified coding conventions', 'Consistent code style', 'Efficient collaboration'],
-      },
-    ],
-    metrics: [
-      { value: 'Open', label: 'Source Framework' },
-      { value: 'Multi', label: 'Engine Client Support' },
-      { value: 'C#', label: 'Client/Server Workflow' },
-    ],
-  },
+  engines: [
+    { name: 'Unity', desc: 'Industry-leading engine with full HybridCLR hot reload support' },
+    { name: 'Godot', desc: 'Open-source engine with growing C# ecosystem' },
+  ],
   quickStart: {
+    eyebrow: '// quick start',
     title: 'Quick Start',
     subtitle: 'Get your game server running in 3 minutes.',
+    prerequisitesTitle: 'Before You Run',
+    prerequisites: ['.NET SDK', 'MongoDB or Docker Compose', 'Unity client project', 'ProtoBuf workflow'],
     sourceLabel: 'Source',
     dockerLabel: 'Docker',
     sourceLines: [
@@ -211,11 +185,10 @@ const en: LandingTranslations = {
     copied: 'Copied!',
     guideText: 'Read the complete quick start',
   },
-  technicalFacts: {
-    title: 'Know What You Need Next',
-    subtitle: 'The practical pieces behind the quick start.',
-    prerequisitesTitle: 'Before You Run',
-    prerequisites: ['.NET SDK', 'MongoDB or Docker Compose', 'Unity client project', 'ProtoBuf workflow'],
+  ecosystem: {
+    eyebrow: '// ecosystem',
+    title: 'Repositories & Next Steps',
+    subtitle: 'The source and docs behind the quick start.',
     repositoriesTitle: 'Core Entry Points',
     repositories: [
       { title: 'Main Repository', desc: 'Framework source and project overview.', href: 'https://github.com/GameFrameX/gameframex' },
@@ -233,52 +206,56 @@ const en: LandingTranslations = {
       { title: 'Config', desc: 'Work with the LuBan-based config pipeline.', href: '/config/' },
     ],
   },
-  cta: {
-    title: 'Launch Your Game Server in 3 Minutes',
-    subtitle: 'Join the growing community of developers using GameFrameX.',
-    primary: 'Get Started',
+  community: {
+    metrics: [
+      { value: 'Open Source', label: 'Apache-2.0 Framework' },
+      { value: '2', label: 'Client Engines' },
+      { value: '1', label: 'Language, Client to Server' },
+    ],
+    ctaTitle: 'Launch Your Game Server in 3 Minutes',
+    ctaSubtitle: 'Join the growing community of developers using GameFrameX.',
+    primary: 'Quick Start',
     secondary: 'View on GitHub',
+    socialTitle: 'Join the Community',
   },
 };
 
 const zhCN: LandingTranslations = {
   hero: {
-    name: 'Game Frame X',
-    text: '统一 C# 技术栈，专注做好游戏',
-    tagline: 'ProtoBuf 协议驱动 · 全端统一规范 · 渐进式架构',
+    eyebrow: '// 统一 C# 游戏技术栈',
+    title: '一套 C# 契约，驱动所有引擎与服务器',
+    tagline: '不想为了联机再学一门后端语言、再维护两份协议？一套 C# 契约 + ProtoBuf 双端生成，从单人原型陪你走到正式上线。',
     actions: [
-      { theme: 'brand', text: '快速开始', link: '/zh-CN/client/unity/' },
-      { theme: 'alt', text: '了解架构', link: '/zh-CN/server/' },
+      { theme: 'brand', text: '快速开始', link: '/client/unity/' },
+      { theme: 'alt', text: '了解架构', link: '/server/' },
     ],
+    pathsLabel: '文档',
+    paths: [
+      { text: 'Unity 客户端', href: '/client/unity/' },
+      { text: '服务器', href: '/server/' },
+      { text: 'ProtoBuf', href: '/protobuf/' },
+      { text: '配置系统', href: '/config/' },
+      { text: 'Docker', href: '/docker/' },
+      { text: '工具链', href: '/tools/' },
+    ],
+    busTitle: '.proto',
+    busLabel: '共享协议',
+    busCaption: '一次定义，双端生成。',
+    enginesLabel: '客户端引擎',
+    serversLabel: '服务端',
+  },
+  featuresSection: {
+    eyebrow: '// 为什么是 gameframex',
+    title: '三个统一，一套技术栈',
+    architectureTitle: '渐进式架构',
+    architectureSubtitle: '从单机原型到正式上线，同一个框架陪你成长。',
   },
   features: [
-    { icon: '🔗', title: '统一语言 C#', details: '客户端与服务端同为 C#，同一语言、同一生态。会 C# 就能开发全栈游戏，无需语言切换。' },
-    { icon: '📡', title: '统一协议 ProtoBuf', details: '协议定义即文档，自动生成双端代码，类型安全且向前兼容。不手写序列化，不维护两份代码。' },
-    { icon: '📐', title: '统一规范', details: '目录结构、命名约定、消息模式强约束。一个人和十个人一个写法，新人即插即用。' },
+    { icon: 'link', question: '为了联机，再学一门后端？', pain: '传统方案里客户端是 C#，服务端却是 Node / Go / Java —— 两套语言、两套生态、两套工具链，每个任务都要交两遍税。', gain: 'GameFrameX 双端同为 C#：会 C# 就能写全栈游戏，无需上下文切换。' },
+    { icon: 'signal', question: '协议改一个字段，两头改三处？', pain: '客户端一份消息定义、服务端一份，序列化手写两遍；字段靠人肉同步，漏掉的那处就是联调时才暴露的 bug。', gain: '.proto 一处定义、双端自动生成 —— 类型安全、向前兼容，协议即文档。' },
+    { icon: 'ruler', question: '第 10 个人加入时，代码还认得吗？', pain: '没有约定的项目，目录结构、命名、消息写法各是一套；新人上手靠口口相传，而不是靠文档。', gain: '目录、命名、消息模式强约定 —— 一个人和十个人一个写法，新人第一天就能上手。' },
   ],
-  startPaths: {
-    title: '选择你的起点',
-    subtitle: '按照当前角色直接进入最相关的文档路径。',
-    action: '打开',
-    paths: [
-      { title: 'Unity 客户端', desc: '在 Unity 工程中接入 GameFrameX 组件。', href: '/client/unity/' },
-      { title: '服务器', desc: '启动 C# 游戏服务器并了解启动参数。', href: '/server/' },
-      { title: 'Protobuf 协议', desc: '了解双端共享协议流程和消息设计。', href: '/protobuf/' },
-      { title: '配置系统', desc: '使用基于 LuBan 的配置生成流程。', href: '/config/' },
-      { title: 'Docker 部署', desc: '通过容器完成构建、发布和部署。', href: '/docker/' },
-      { title: '工具链', desc: '使用协议导出和辅助开发工具。', href: '/tools/' },
-    ],
-  },
-  codeDemo: {
-    title: '一次定义，双端生成',
-    subtitle: '客户端和服务端共享同一语言与协议定义，无需上下文切换。',
-    protocolBadge: '共享协议',
-    clientLabel: '客户端',
-    serverLabel: '服务端',
-  },
-  progressiveArchitecture: {
-    title: '渐进式架构',
-    subtitle: '从单机原型到正式上线，同一个框架陪你成长。',
+  architecture: {
     phases: [
       {
         title: '单机原型',
@@ -298,44 +275,24 @@ const zhCN: LandingTranslations = {
     ],
     baseline: '始终不变：C# + ProtoBuf + 强规范',
   },
-  engineGrid: {
-    title: '多引擎支持',
-    subtitle: '选择你熟悉的引擎，服务端不变。',
-    engines: [
-      { name: 'Unity', desc: '行业领先引擎，完整支持 HybridCLR 热更新' },
-      { name: 'Godot', desc: '开源引擎，C# 生态持续增长中' },
-      { name: 'LayaBox', desc: 'Web 优先引擎，适合跨平台浏览器游戏' },
-      { name: 'Cocos Creator', desc: '轻量级引擎，在小游戏领域占据主导' },
-    ],
+  stack: {
+    eyebrow: '// 多引擎 · 一份协议',
+    title: '一次定义，双端生成',
+    subtitle: '任选你熟悉的引擎，服务端保持不变。',
+    protocolBadge: '共享协议',
+    clientLabel: '客户端',
+    serverLabel: '服务端',
   },
-  useCases: {
-    title: '为每个阶段而生',
-    cases: [
-      {
-        icon: '🎮',
-        title: '游戏学习者',
-        bullets: ['C# 全栈学习', '多引擎实践', '渐进式入门'],
-      },
-      {
-        icon: '🛠️',
-        title: '独立开发者',
-        bullets: ['一个人搞定客户端 + 服务端', '快速出原型', '低成本上线'],
-      },
-      {
-        icon: '👥',
-        title: '团队协作',
-        bullets: ['规范统一', '代码风格一致', '协作效率高'],
-      },
-    ],
-    metrics: [
-      { value: '开源', label: '框架源码' },
-      { value: '多引擎', label: '客户端支持' },
-      { value: 'C#', label: '客户端/服务端流程' },
-    ],
-  },
+  engines: [
+    { name: 'Unity', desc: '行业领先引擎，完整支持 HybridCLR 热更新' },
+    { name: 'Godot', desc: '开源引擎，C# 生态持续增长中' },
+  ],
   quickStart: {
+    eyebrow: '// 快速开始',
     title: '快速开始',
     subtitle: '3 分钟启动你的游戏服务器。',
+    prerequisitesTitle: '运行前准备',
+    prerequisites: ['.NET SDK', 'MongoDB 或 Docker Compose', 'Unity 客户端工程', 'ProtoBuf 协议流程'],
     sourceLabel: '源码安装',
     dockerLabel: 'Docker 部署',
     sourceLines: [
@@ -364,11 +321,10 @@ const zhCN: LandingTranslations = {
     copied: '已复制!',
     guideText: '阅读完整快速开始',
   },
-  technicalFacts: {
-    title: '继续前需要了解',
-    subtitle: '快速开始背后的关键准备、源码入口和下一步文档。',
-    prerequisitesTitle: '运行前准备',
-    prerequisites: ['.NET SDK', 'MongoDB 或 Docker Compose', 'Unity 客户端工程', 'ProtoBuf 协议流程'],
+  ecosystem: {
+    eyebrow: '// 生态',
+    title: '仓库与下一步',
+    subtitle: '快速开始背后的源码与文档。',
     repositoriesTitle: '核心入口',
     repositories: [
       { title: '主仓库', desc: '框架源码和项目总览。', href: 'https://github.com/GameFrameX/gameframex' },
@@ -386,52 +342,56 @@ const zhCN: LandingTranslations = {
       { title: '配置系统', desc: '使用基于 LuBan 的配置流程。', href: '/config/' },
     ],
   },
-  cta: {
-    title: '3 分钟启动你的游戏服务器',
-    subtitle: '加入越来越多使用 GameFrameX 的开发者社区。',
+  community: {
+    metrics: [
+      { value: '开源', label: 'Apache-2.0 框架' },
+      { value: '2', label: '客户端引擎' },
+      { value: '1', label: '客户端到服务端的语言' },
+    ],
+    ctaTitle: '3 分钟启动你的游戏服务器',
+    ctaSubtitle: '加入越来越多使用 GameFrameX 的开发者社区。',
     primary: '开始使用',
     secondary: '在 GitHub 上查看',
+    socialTitle: '加入社区',
   },
 };
 
 const zhTW: LandingTranslations = {
   hero: {
-    name: 'Game Frame X',
-    text: '統一 C# 技術棧，專注做好遊戲',
-    tagline: 'ProtoBuf 協定驅動 · 全端統一規範 · 漸進式架構',
+    eyebrow: '// 統一 C# 遊戲技術棧',
+    title: '一套 C# 契約，驅動所有引擎與伺服器',
+    tagline: '不想為了連線再學一門後端語言、再維護兩份協定？一套 C# 契約 + ProtoBuf 雙端生成，從單人原型陪你走到正式上線。',
     actions: [
-      { theme: 'brand', text: '快速開始', link: '/zh-TW/client/unity/' },
-      { theme: 'alt', text: '了解架構', link: '/zh-TW/server/' },
+      { theme: 'brand', text: '快速開始', link: '/client/unity/' },
+      { theme: 'alt', text: '了解架構', link: '/server/' },
     ],
+    pathsLabel: '文件',
+    paths: [
+      { text: 'Unity 用戶端', href: '/client/unity/' },
+      { text: '伺服器', href: '/server/' },
+      { text: 'ProtoBuf', href: '/protobuf/' },
+      { text: '配置系統', href: '/config/' },
+      { text: 'Docker', href: '/docker/' },
+      { text: '工具鏈', href: '/tools/' },
+    ],
+    busTitle: '.proto',
+    busLabel: '共享協定',
+    busCaption: '一次定義，雙端生成。',
+    enginesLabel: '用戶端引擎',
+    serversLabel: '伺服器端',
+  },
+  featuresSection: {
+    eyebrow: '// 為什麼是 gameframex',
+    title: '三個統一，一套技術棧',
+    architectureTitle: '漸進式架構',
+    architectureSubtitle: '從單機原型到正式上線，同一個框架陪你成長。',
   },
   features: [
-    { icon: '🔗', title: '統一語言 C#', details: '用戶端與伺服器端同為 C#，同一語言、同一生態。會 C# 就能開發全棧遊戲，無需語言切換。' },
-    { icon: '📡', title: '統一協定 ProtoBuf', details: '協定定義即文件，自動生成雙端程式碼，型別安全且向前相容。不手寫序列化，不維護兩份程式碼。' },
-    { icon: '📐', title: '統一規範', details: '目錄結構、命名約定、訊息模式強約束。一個人和十個人一個寫法，新人即插即用。' },
+    { icon: 'link', question: '為了連線，再學一門後端？', pain: '傳統方案裡用戶端是 C#，伺服器卻是 Node / Go / Java —— 兩套語言、兩套生態、兩套工具鏈，每個任務都要交兩遍稅。', gain: 'GameFrameX 雙端同為 C#：會 C# 就能寫全端遊戲，無需上下文切換。' },
+    { icon: 'signal', question: '協定改一個欄位，兩頭改三處？', pain: '用戶端一份訊息定義、伺服器一份，序列化手寫兩遍；欄位靠人工同步，漏掉的那處就是聯調時才暴露的 bug。', gain: '.proto 一處定義、雙端自動生成 —— 型別安全、向前相容，協定即文件。' },
+    { icon: 'ruler', question: '第 10 個人加入時，程式碼還認得嗎？', pain: '沒有約定的專案，目錄結構、命名、訊息寫法各是一套；新人上手靠口耳相傳，而不是靠文件。', gain: '目錄、命名、訊息模式強約定 —— 一個人和十個人一個寫法，新人第一天就能上手。' },
   ],
-  startPaths: {
-    title: '選擇你的起點',
-    subtitle: '按照目前角色直接進入最相關的文件路徑。',
-    action: '開啟',
-    paths: [
-      { title: 'Unity 用戶端', desc: '在 Unity 專案中接入 GameFrameX 組件。', href: '/client/unity/' },
-      { title: '伺服器', desc: '啟動 C# 遊戲伺服器並了解啟動參數。', href: '/server/' },
-      { title: 'Protobuf 協議', desc: '了解雙端共享協議流程和訊息設計。', href: '/protobuf/' },
-      { title: '配置系統', desc: '使用基於 LuBan 的配置生成流程。', href: '/config/' },
-      { title: 'Docker 部署', desc: '透過容器完成建置、發布和部署。', href: '/docker/' },
-      { title: '工具鏈', desc: '使用協議導出和輔助開發工具。', href: '/tools/' },
-    ],
-  },
-  codeDemo: {
-    title: '一次定義，雙端生成',
-    subtitle: '用戶端和伺服器端共享同一語言與協定定義，無需上下文切換。',
-    protocolBadge: '共享協定',
-    clientLabel: '用戶端',
-    serverLabel: '伺服器端',
-  },
-  progressiveArchitecture: {
-    title: '漸進式架構',
-    subtitle: '從單機原型到正式上線，同一個框架陪你成長。',
+  architecture: {
     phases: [
       {
         title: '單機原型',
@@ -451,44 +411,24 @@ const zhTW: LandingTranslations = {
     ],
     baseline: '始終不變：C# + ProtoBuf + 強規範',
   },
-  engineGrid: {
-    title: '多引擎支援',
-    subtitle: '選擇你熟悉的引擎，伺服器端不變。',
-    engines: [
-      { name: 'Unity', desc: '業界領先引擎，完整支援 HybridCLR 熱更新' },
-      { name: 'Godot', desc: '開源引擎，C# 生態持續成長中' },
-      { name: 'LayaBox', desc: 'Web 優先引擎，適合跨平台瀏覽器遊戲' },
-      { name: 'Cocos Creator', desc: '輕量級引擎，在小遊戲領域佔據主導' },
-    ],
+  stack: {
+    eyebrow: '// 多引擎 · 一份協定',
+    title: '一次定義，雙端生成',
+    subtitle: '任選你熟悉的引擎，伺服器端保持不變。',
+    protocolBadge: '共享協定',
+    clientLabel: '用戶端',
+    serverLabel: '伺服器端',
   },
-  useCases: {
-    title: '為每個階段而生',
-    cases: [
-      {
-        icon: '🎮',
-        title: '遊戲學習者',
-        bullets: ['C# 全棧學習', '多引擎實踐', '漸進式入門'],
-      },
-      {
-        icon: '🛠️',
-        title: '獨立開發者',
-        bullets: ['一個人搞定用戶端 + 伺服器', '快速出原型', '低成本上線'],
-      },
-      {
-        icon: '👥',
-        title: '團隊協作',
-        bullets: ['規範統一', '程式碼風格一致', '協作效率高'],
-      },
-    ],
-    metrics: [
-      { value: '開源', label: '框架原始碼' },
-      { value: '多引擎', label: '用戶端支援' },
-      { value: 'C#', label: '用戶端/伺服器流程' },
-    ],
-  },
+  engines: [
+    { name: 'Unity', desc: '業界領先引擎，完整支援 HybridCLR 熱更新' },
+    { name: 'Godot', desc: '開源引擎，C# 生態持續成長中' },
+  ],
   quickStart: {
+    eyebrow: '// 快速開始',
     title: '快速開始',
     subtitle: '3 分鐘啟動你的遊戲伺服器。',
+    prerequisitesTitle: '執行前準備',
+    prerequisites: ['.NET SDK', 'MongoDB 或 Docker Compose', 'Unity 用戶端專案', 'ProtoBuf 協定流程'],
     sourceLabel: '原始碼安裝',
     dockerLabel: 'Docker 部署',
     sourceLines: [
@@ -517,11 +457,10 @@ const zhTW: LandingTranslations = {
     copied: '已複製!',
     guideText: '閱讀完整快速開始',
   },
-  technicalFacts: {
-    title: '繼續前需要了解',
-    subtitle: '快速開始背後的關鍵準備、原始碼入口和下一步文件。',
-    prerequisitesTitle: '執行前準備',
-    prerequisites: ['.NET SDK', 'MongoDB 或 Docker Compose', 'Unity 用戶端專案', 'ProtoBuf 協議流程'],
+  ecosystem: {
+    eyebrow: '// 生態',
+    title: '儲存庫與下一步',
+    subtitle: '快速開始背後的原始碼與文件。',
     repositoriesTitle: '核心入口',
     repositories: [
       { title: '主儲存庫', desc: '框架原始碼和專案總覽。', href: 'https://github.com/GameFrameX/gameframex' },
@@ -534,57 +473,61 @@ const zhTW: LandingTranslations = {
       { title: '快速開始', desc: '完成第一次伺服器啟動。', href: '/guide/start' },
       { title: 'Unity 用戶端', desc: '將用戶端專案接入框架。', href: '/client/unity/' },
       { title: '啟動參數', desc: '了解伺服器啟動配置。', href: '/server/launcher-params' },
-      { title: '網路協議', desc: '查看訊息和協議設計。', href: '/server/network-proto' },
+      { title: '網路協議', desc: '查看訊息和協定設計。', href: '/server/network-proto' },
       { title: 'Docker', desc: '使用容器建置和部署。', href: '/docker/' },
       { title: '配置系統', desc: '使用基於 LuBan 的配置流程。', href: '/config/' },
     ],
   },
-  cta: {
-    title: '3 分鐘啟動你的遊戲伺服器',
-    subtitle: '加入越來越多使用 GameFrameX 的開發者社群。',
+  community: {
+    metrics: [
+      { value: '開源', label: 'Apache-2.0 框架' },
+      { value: '2', label: '用戶端引擎' },
+      { value: '1', label: '用戶端到伺服器的語言' },
+    ],
+    ctaTitle: '3 分鐘啟動你的遊戲伺服器',
+    ctaSubtitle: '加入越來越多使用 GameFrameX 的開發者社群。',
     primary: '開始使用',
     secondary: '在 GitHub 上查看',
+    socialTitle: '加入社群',
   },
 };
 
 const ja: LandingTranslations = {
   hero: {
-    name: 'Game Frame X',
-    text: '統合 C# 技術スタックで、ゲーム開発に集中',
-    tagline: 'ProtoBuf プロトコル駆動 · 全体統一規約 · プログレッシブアーキテクチャ',
+    eyebrow: '// 統一 C# ゲームスタック',
+    title: 'ひとつの C# 契約で、すべてのエンジンとサーバーを動かす',
+    tagline: 'マルチプレイ対応のためにバックエンド言語をもう 1 つ学び、プロトコルを 2 つ保守したいですか？ひとつの C# 契約と ProtoBuf 両端自動生成が、個人プロトタイプから正式運用まで伴走します。',
     actions: [
-      { theme: 'brand', text: 'クイックスタート', link: '/ja/client/unity/' },
-      { theme: 'alt', text: 'アーキテクチャ', link: '/ja/server/' },
+      { theme: 'brand', text: 'クイックスタート', link: '/client/unity/' },
+      { theme: 'alt', text: 'アーキテクチャ', link: '/server/' },
     ],
+    pathsLabel: 'ドキュメント',
+    paths: [
+      { text: 'Unity クライアント', href: '/client/unity/' },
+      { text: 'サーバー', href: '/server/' },
+      { text: 'ProtoBuf', href: '/protobuf/' },
+      { text: '設定', href: '/config/' },
+      { text: 'Docker', href: '/docker/' },
+      { text: 'ツール', href: '/tools/' },
+    ],
+    busTitle: '.proto',
+    busLabel: '共有プロトコル',
+    busCaption: '一度の定義で、両端を生成。',
+    enginesLabel: 'クライアントエンジン',
+    serversLabel: 'サーバー側',
+  },
+  featuresSection: {
+    eyebrow: '// なぜ gameframex か',
+    title: '3 つの統一、ひとつのスタック',
+    architectureTitle: 'プログレッシブアーキテクチャ',
+    architectureSubtitle: '単機プロトタイプから本番運用まで、同じフレームワークが成長に寄り添います。',
   },
   features: [
-    { icon: '🔗', title: '統一言語: C#', details: 'クライアントとサーバーが同じ C# 言語とエコシステムを共有。C# を知っていればフルスタックゲーム開発が可能。コンテキストスイッチ不要。' },
-    { icon: '📡', title: '統一プロトコル: ProtoBuf', details: 'プロトコル定義がそのままドキュメントに。両端のコードを自動生成、型安全で前方互換性あり。手書きシリアライゼーション不要、重複コードなし。' },
-    { icon: '📐', title: '統一規約', details: 'ディレクトリ構造、命名規則、メッセージパターンの強い規約。1人でも10人でも同じコードスタイル、即座にオンボーディング。' },
+    { icon: 'link', question: 'マルチプレイのために、バックエンドをもう 1 つ学ぶ？', pain: '典型的な構成ではクライアントは C#、サーバーは Node / Go / Java —— 言語もエコシステムもツールチェインも 2 倍になり、すべてのタスクで二重のコストを払います。', gain: 'GameFrameX は両端とも C#。C# が書ければフルスタックでゲームを作れます。コンテキストスイッチは不要。' },
+    { icon: 'signal', question: 'フィールド 1 つの変更が、両端 3 ヶ所の修正に？', pain: 'クライアントとサーバーにそれぞれメッセージ定義があり、シリアライズは 2 回手書き。同期は手作業で、見落とした箇所が結合時にバグとして発覚します。', gain: '.proto を 1 ヶ所で定義すれば両端を自動生成 —— 型安全・前方互換、プロトコルがそのままドキュメントに。' },
+    { icon: 'ruler', question: '10 人目が参加しても、コードは読めますか？', pain: '規約のないプロジェクトでは、ディレクトリ構造・命名・メッセージの書き方が人それぞれ。オンボーディングはドキュメントではなく口伝で回ります。', gain: 'ディレクトリ・命名・メッセージパターンを強く規約 —— 1 人でも 10 人でも同じコードスタイル、新人は初日から戦力に。' },
   ],
-  startPaths: {
-    title: '開始地点を選択',
-    subtitle: '役割に合うドキュメントへ直接移動できます。',
-    action: '開く',
-    paths: [
-      { title: 'Unity クライアント', desc: 'Unity プロジェクトに GameFrameX コンポーネントを統合します。', href: '/client/unity/' },
-      { title: 'サーバー', desc: 'C# ゲームサーバーを起動し、起動オプションを確認します。', href: '/server/' },
-      { title: 'Protobuf', desc: '共有プロトコルの流れとメッセージ設計を学びます。', href: '/protobuf/' },
-      { title: '設定', desc: 'LuBan ベースの設定パイプラインを使用します。', href: '/config/' },
-      { title: 'Docker', desc: 'コンテナでビルド、公開、デプロイを行います。', href: '/docker/' },
-      { title: 'ツール', desc: 'プロトコル出力と開発支援ツールを使用します。', href: '/tools/' },
-    ],
-  },
-  codeDemo: {
-    title: '一度の定義で両端を自動生成',
-    subtitle: 'クライアントとサーバーが同じ言語とプロトコル定義を共有 — コンテキストスイッチ不要。',
-    protocolBadge: '共有プロトコル',
-    clientLabel: 'クライアント',
-    serverLabel: 'サーバー',
-  },
-  progressiveArchitecture: {
-    title: 'プログレッシブアーキテクチャ',
-    subtitle: '単機プロトタイプから本番運用まで、同じフレームワークが成長に寄り添います。',
+  architecture: {
     phases: [
       {
         title: '単機プロトタイプ',
@@ -604,44 +547,24 @@ const ja: LandingTranslations = {
     ],
     baseline: '常に変わらない：C# + ProtoBuf + 強い規約',
   },
-  engineGrid: {
-    title: 'マルチエンジン対応',
-    subtitle: '使い慣れたエンジンを選んでください。サーバーはそのまま。',
-    engines: [
-      { name: 'Unity', desc: '業界トップのエンジン、HybridCLR ホットリロード完全対応' },
-      { name: 'Godot', desc: 'オープンソースエンジン、C# エコシステム拡大中' },
-      { name: 'LayaBox', desc: 'Web ファーストエンジン、クロスプラットフォームブラウザゲームに最適' },
-      { name: 'Cocos Creator', desc: '軽量エンジン、ミニゲーム市場で支配的' },
-    ],
+  stack: {
+    eyebrow: '// マルチエンジン · ひとつのプロトコル',
+    title: '一度の定義で、両端を生成',
+    subtitle: '使い慣れたエンジンをどうぞ — サーバーは変わりません。',
+    protocolBadge: '共有プロトコル',
+    clientLabel: 'クライアント',
+    serverLabel: 'サーバー',
   },
-  useCases: {
-    title: 'すべての段階に対応',
-    cases: [
-      {
-        icon: '🎮',
-        title: 'ゲーム開発学習者',
-        bullets: ['C# フルスタック学習', 'マルチエンジン実践', '段階的な学習カーブ'],
-      },
-      {
-        icon: '🛠️',
-        title: 'インディー開発者',
-        bullets: ['クライアント + サーバーを一人で', '高速プロトタイピング', '低コストデプロイ'],
-      },
-      {
-        icon: '👥',
-        title: 'チームコラボレーション',
-        bullets: ['統一された規約', '一貫したコードスタイル', '効率的な協力'],
-      },
-    ],
-    metrics: [
-      { value: 'Open', label: 'ソースフレームワーク' },
-      { value: 'Multi', label: 'エンジンクライアント対応' },
-      { value: 'C#', label: 'クライアント/サーバーフロー' },
-    ],
-  },
+  engines: [
+    { name: 'Unity', desc: '業界トップのエンジン、HybridCLR ホットリロード完全対応' },
+    { name: 'Godot', desc: 'オープンソースエンジン、C# エコシステム拡大中' },
+  ],
   quickStart: {
+    eyebrow: '// クイックスタート',
     title: 'クイックスタート',
     subtitle: '3 分でゲームサーバーを起動しましょう。',
+    prerequisitesTitle: '実行前の準備',
+    prerequisites: ['.NET SDK', 'MongoDB または Docker Compose', 'Unity クライアントプロジェクト', 'ProtoBuf ワークフロー'],
     sourceLabel: 'ソース',
     dockerLabel: 'Docker',
     sourceLines: [
@@ -670,12 +593,11 @@ const ja: LandingTranslations = {
     copied: 'コピー済み!',
     guideText: '完全なクイックスタートを読む',
   },
-  technicalFacts: {
-    title: '次に必要な情報',
-    subtitle: 'クイックスタートの裏側にある準備、主要入口、次のドキュメントです。',
-    prerequisitesTitle: '実行前の準備',
-    prerequisites: ['.NET SDK', 'MongoDB または Docker Compose', 'Unity クライアントプロジェクト', 'ProtoBuf ワークフロー'],
-    repositoriesTitle: '主要入口',
+  ecosystem: {
+    eyebrow: '// エコシステム',
+    title: 'リポジトリと次のステップ',
+    subtitle: 'クイックスタートの裏側にあるソースとドキュメント。',
+    repositoriesTitle: '主要リポジトリ',
     repositories: [
       { title: 'メインリポジトリ', desc: 'フレームワークソースとプロジェクト概要。', href: 'https://github.com/GameFrameX/gameframex' },
       { title: 'サーバーソース', desc: 'クイックスタートで使用する C# ゲームサーバー。', href: 'https://github.com/GameFrameX/GameFrameX.Server' },
@@ -692,52 +614,56 @@ const ja: LandingTranslations = {
       { title: '設定', desc: 'LuBan ベースの設定パイプラインを使用します。', href: '/config/' },
     ],
   },
-  cta: {
-    title: '3 分でゲームサーバーを起動',
-    subtitle: 'GameFrameX を利用する成長中の開発者コミュニティに参加しましょう。',
+  community: {
+    metrics: [
+      { value: 'オープンソース', label: 'Apache-2.0 フレームワーク' },
+      { value: '2', label: 'クライアントエンジン' },
+      { value: '1', label: 'クライアントからサーバーまで言語は 1 つ' },
+    ],
+    ctaTitle: '3 分でゲームサーバーを起動',
+    ctaSubtitle: 'GameFrameX を利用する成長中の開発者コミュニティに参加しましょう。',
     primary: '始める',
     secondary: 'GitHub で見る',
+    socialTitle: 'コミュニティに参加',
   },
 };
 
 const ko: LandingTranslations = {
   hero: {
-    name: 'Game Frame X',
-    text: '통합 C# 기술 스택, 게임 개발에 집중',
-    tagline: 'ProtoBuf 프로토콜 기반 · 전체 통일 규약 · 프로그레시브 아키텍처',
+    eyebrow: '// 통합 C# 게임 스택',
+    title: '하나의 C# 계약으로, 모든 엔진과 서버를 움직입니다',
+    tagline: '멀티플레이를 위해 백엔드 언어를 하나 더 배우고 프로토콜을 두 벌 유지하고 싶으신가요? 하나의 C# 계약과 ProtoBuf 양쪽 자동 생성이 1인 프로토타입부터 정식 운영까지 함께합니다.',
     actions: [
-      { theme: 'brand', text: '빠른 시작', link: '/ko/client/unity/' },
-      { theme: 'alt', text: '아키텍처', link: '/ko/server/' },
+      { theme: 'brand', text: '빠른 시작', link: '/client/unity/' },
+      { theme: 'alt', text: '아키텍처', link: '/server/' },
     ],
+    pathsLabel: '문서',
+    paths: [
+      { text: 'Unity 클라이언트', href: '/client/unity/' },
+      { text: '서버', href: '/server/' },
+      { text: 'ProtoBuf', href: '/protobuf/' },
+      { text: '설정', href: '/config/' },
+      { text: 'Docker', href: '/docker/' },
+      { text: '도구', href: '/tools/' },
+    ],
+    busTitle: '.proto',
+    busLabel: '공유 프로토콜',
+    busCaption: '한 번 정의하면 양쪽 끝에서 생성됩니다.',
+    enginesLabel: '클라이언트 엔진',
+    serversLabel: '서버',
+  },
+  featuresSection: {
+    eyebrow: '// 왜 gameframex인가',
+    title: '세 가지 통일, 하나의 스택',
+    architectureTitle: '프로그레시브 아키텍처',
+    architectureSubtitle: '싱글 프로토타입에서 라이브 서비스까지, 같은 프레임워크가 성장을 함께합니다.',
   },
   features: [
-    { icon: '🔗', title: '통일 언어: C#', details: '클라이언트와 서버가 동일한 C# 언어와 생태계를 공유. C#을 알면 풀스택 게임 개발 가능. 컨텍스트 전환 불필요.' },
-    { icon: '📡', title: '통일 프로토콜: ProtoBuf', details: '프로토콜 정의가 문서화. 양쪽 코드를 자동 생성, 타입 안전하고 전방향 호환. 수동 직렬화 불필요, 중복 코드 없음.' },
-    { icon: '📐', title: '통일 규약', details: '디렉토리 구조, 명명 규칙, 메시지 패턴의 강력한 규약. 1명이든 10명이든 동일한 코드 스타일, 즉시 온보딩.' },
+    { icon: 'link', question: '멀티플레이를 위해 백엔드를 하나 더 배우나요?', pain: '일반적인 구성에서는 클라이언트는 C#, 서버는 Node / Go / Java — 언어·생태계·도구 체인이 2벌이고 모든 작업에 비용이 두 배로 듭니다.', gain: 'GameFrameX는 양쪽 모두 C#입니다. C#을 알면 풀스택 게임을 만들 수 있습니다. 컨텍스트 전환도 없습니다.' },
+    { icon: 'signal', question: '필드 하나 바꾸는 데 세 군데를 고치나요?', pain: '클라이언트와 서버에 각각 메시지 정의가 있고 직렬화도 두 번 손으로 작성합니다. 동기화는 수작업이라 놓친 한 곳이 연동 단계에서 버그로 드러납니다.', gain: '.proto 한 곳에서 정의하면 양쪽을 자동 생성 — 타입 안전, 전방 호환, 프로토콜이 곧 문서입니다.' },
+    { icon: 'ruler', question: '10번째 개발자가 와도 코드가 읽히나요?', pain: '규약 없는 프로젝트에서는 디렉터리 구조·명명·메시지 작성법이 제각각. 온보딩은 문서가 아니라 구전에 의존합니다.', gain: '디렉터리·명명·메시지 패턴을 강력히 규약 — 1명이든 10명이든 같은 코드 스타일, 신규 인원은 첫날부터 투입됩니다.' },
   ],
-  startPaths: {
-    title: '시작 지점 선택',
-    subtitle: '역할에 맞는 문서 경로로 바로 이동하세요.',
-    action: '열기',
-    paths: [
-      { title: 'Unity 클라이언트', desc: 'Unity 프로젝트에 GameFrameX 컴포넌트를 통합합니다.', href: '/client/unity/' },
-      { title: '서버', desc: 'C# 게임 서버를 시작하고 실행 옵션을 이해합니다.', href: '/server/' },
-      { title: 'Protobuf', desc: '공유 프로토콜 흐름과 메시지 설계를 학습합니다.', href: '/protobuf/' },
-      { title: '설정', desc: 'LuBan 기반 설정 파이프라인을 사용합니다.', href: '/config/' },
-      { title: 'Docker', desc: '컨테이너로 빌드, 게시, 배포를 진행합니다.', href: '/docker/' },
-      { title: '도구', desc: '프로토콜 내보내기와 개발 보조 도구를 사용합니다.', href: '/tools/' },
-    ],
-  },
-  codeDemo: {
-    title: '한 번 정의로 양쪽 코드 자동 생성',
-    subtitle: '클라이언트와 서버가 동일한 언어와 프로토콜 정의를 공유 — 컨텍스트 전환 불필요.',
-    protocolBadge: '공유 프로토콜',
-    clientLabel: '클라이언트',
-    serverLabel: '서버',
-  },
-  progressiveArchitecture: {
-    title: '프로그레시브 아키텍처',
-    subtitle: '싱글 프로토타입에서 라이브 서비스까지, 같은 프레임워크가 성장을 함께합니다.',
+  architecture: {
     phases: [
       {
         title: '싱글 프로토타입',
@@ -757,44 +683,24 @@ const ko: LandingTranslations = {
     ],
     baseline: '항상 동일: C# + ProtoBuf + 강력한 규약',
   },
-  engineGrid: {
-    title: '멀티 엔진 지원',
-    subtitle: '익숙한 엔진을 선택하세요. 서버는 그대로.',
-    engines: [
-      { name: 'Unity', desc: '업계 최고 엔진, HybridCLR 핫 리로드 완전 지원' },
-      { name: 'Godot', desc: '오픈소스 엔진, C# 생태계 지속 성장 중' },
-      { name: 'LayaBox', desc: '웹 우선 엔진, 크로스 플랫폼 브라우저 게임에 적합' },
-      { name: 'Cocos Creator', desc: '경량 엔진, 미니 게임 시장 지배적' },
-    ],
+  stack: {
+    eyebrow: '// 멀티 엔진 · 하나의 프로토콜',
+    title: '한 번 정의, 양쪽 생성',
+    subtitle: '익숙한 엔진을 선택하세요 — 서버는 그대로입니다.',
+    protocolBadge: '공유 프로토콜',
+    clientLabel: '클라이언트',
+    serverLabel: '서버',
   },
-  useCases: {
-    title: '모든 단계에 최적화',
-    cases: [
-      {
-        icon: '🎮',
-        title: '게임 개발 학습자',
-        bullets: ['C# 풀스택 학습', '멀티 엔진 실습', '점진적 학습 곡선'],
-      },
-      {
-        icon: '🛠️',
-        title: '인디 게임 개발자',
-        bullets: ['클라이언트 + 서버 1인 개발', '빠른 프로토타이핑', '저비용 배포'],
-      },
-      {
-        icon: '👥',
-        title: '팀 협업',
-        bullets: ['통일된 규약', '일관된 코드 스타일', '효율적인 협력'],
-      },
-    ],
-    metrics: [
-      { value: 'Open', label: '소스 프레임워크' },
-      { value: 'Multi', label: '엔진 클라이언트 지원' },
-      { value: 'C#', label: '클라이언트/서버 흐름' },
-    ],
-  },
+  engines: [
+    { name: 'Unity', desc: '업계 최고 엔진, HybridCLR 핫 리로드 완전 지원' },
+    { name: 'Godot', desc: '오픈소스 엔진, C# 생태계 지속 성장 중' },
+  ],
   quickStart: {
+    eyebrow: '// 빠른 시작',
     title: '빠른 시작',
     subtitle: '3 분 안에 게임 서버를 시작하세요.',
+    prerequisitesTitle: '실행 전 준비',
+    prerequisites: ['.NET SDK', 'MongoDB 또는 Docker Compose', 'Unity 클라이언트 프로젝트', 'ProtoBuf 워크플로'],
     sourceLabel: '소스 코드',
     dockerLabel: 'Docker',
     sourceLines: [
@@ -823,11 +729,10 @@ const ko: LandingTranslations = {
     copied: '복사됨!',
     guideText: '전체 빠른 시작 읽기',
   },
-  technicalFacts: {
-    title: '다음에 알아야 할 것',
-    subtitle: '빠른 시작 뒤에 필요한 준비, 핵심 진입점, 다음 문서입니다.',
-    prerequisitesTitle: '실행 전 준비',
-    prerequisites: ['.NET SDK', 'MongoDB 또는 Docker Compose', 'Unity 클라이언트 프로젝트', 'ProtoBuf 워크플로'],
+  ecosystem: {
+    eyebrow: '// 에코시스템',
+    title: '저장소와 다음 단계',
+    subtitle: '빠른 시작 뒤에 있는 소스와 문서.',
     repositoriesTitle: '핵심 진입점',
     repositories: [
       { title: '메인 저장소', desc: '프레임워크 소스와 프로젝트 개요입니다.', href: 'https://github.com/GameFrameX/gameframex' },
@@ -845,11 +750,17 @@ const ko: LandingTranslations = {
       { title: '설정', desc: 'LuBan 기반 설정 파이프라인을 사용합니다.', href: '/config/' },
     ],
   },
-  cta: {
-    title: '3 분 안에 게임 서버 시작하기',
-    subtitle: 'GameFrameX를 사용하는 성장하는 개발자 커뮤니티에 참여하세요.',
+  community: {
+    metrics: [
+      { value: '오픈소스', label: 'Apache-2.0 프레임워크' },
+      { value: '2', label: '클라이언트 엔진' },
+      { value: '1', label: '클라이언트부터 서버까지 하나의 언어' },
+    ],
+    ctaTitle: '3 분 안에 게임 서버 시작하기',
+    ctaSubtitle: 'GameFrameX를 사용하는 성장하는 개발자 커뮤니티에 참여하세요.',
     primary: '시작하기',
     secondary: 'GitHub에서 보기',
+    socialTitle: '커뮤니티 참여',
   },
 };
 
