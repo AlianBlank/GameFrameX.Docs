@@ -1,3 +1,4 @@
+import { useEffect, useState } from 'react';
 import { useLang } from '@rspress/core/runtime';
 import { useScrollReveal } from './useScrollReveal';
 import { landingI18n } from './i18n';
@@ -17,6 +18,20 @@ export default function CommunityCta() {
   const { ref, isVisible } = useScrollReveal();
   const lang = useLang();
   const t = (landingI18n[lang] || landingI18n.en).community;
+  // Live star count replaces the static fallback in i18n when the GitHub API
+  // is reachable; on failure (rate limit / blocked) the static value stays.
+  const [stars, setStars] = useState<number | null>(null);
+
+  useEffect(() => {
+    fetch('https://api.github.com/repos/GameFrameX/GameFrameX')
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data) => {
+        if (data && typeof data.stargazers_count === 'number') {
+          setStars(data.stargazers_count);
+        }
+      })
+      .catch(() => {});
+  }, []);
 
   return (
     <div
@@ -26,7 +41,9 @@ export default function CommunityCta() {
       <div className="rp-community__metrics">
         {t.metrics.map((metric, i) => (
           <div key={metric.label} className="rp-community__metric">
-            <span className="rp-community__metric-value">{metric.value}</span>
+            <span className="rp-community__metric-value">
+              {i === 0 && stars !== null ? `${stars}★` : metric.value}
+            </span>
             <span className="rp-community__metric-label">{metric.label}</span>
             {i < t.metrics.length - 1 && (
               <span className="rp-community__metric-sep" aria-hidden="true" />
