@@ -1,7 +1,7 @@
 import { useState, useCallback } from 'react';
 import { useLang } from '@rspress/core/runtime';
 import { useScrollReveal } from './useScrollReveal';
-import { landingI18n } from './i18n';
+import { landingI18n, localeHref } from './i18n';
 import './QuickStart.css';
 
 function TerminalPanel({
@@ -87,7 +87,7 @@ export default function QuickStart() {
         <TerminalPanel label={t.dockerLabel} lines={t.dockerLines} copyLabel={t.copy} copiedLabel={t.copied} />
       </div>
       <div className="rp-quickstart__guide">
-        <a href={`/${lang}/guide/start`}>{t.guideText} →</a>
+        <a href={localeHref(lang, '/guide/start')}>{t.guideText} →</a>
       </div>
     </section>
   );

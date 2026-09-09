@@ -1,11 +1,7 @@
 import { useLang } from '@rspress/core/runtime';
 import { useScrollReveal } from './useScrollReveal';
-import { landingI18n } from './i18n';
+import { landingI18n, localeHref } from './i18n';
 import './Ecosystem.css';
-
-function resolveHref(lang: string, href: string) {
-  return href.startsWith('/') ? `/${lang}${href}` : href;
-}
 
 function ArrowIcon({ external }: { external: boolean }) {
   return (
@@ -54,7 +50,7 @@ export default function Ecosystem() {
                 <a
                   key={repo.href}
                   className="rp-eco__repo rp-landing-card"
-                  href={resolveHref(lang, repo.href)}
+                  href={localeHref(lang, repo.href)}
                   target={isExternal ? '_blank' : undefined}
                   rel={isExternal ? 'noreferrer' : undefined}
                   style={{ '--stagger': i } as React.CSSProperties}
@@ -77,7 +73,7 @@ export default function Ecosystem() {
                 <a
                   key={item.href}
                   className="rp-eco__next-row"
-                  href={resolveHref(lang, item.href)}
+                  href={localeHref(lang, item.href)}
                   target={isExternal ? '_blank' : undefined}
                   rel={isExternal ? 'noreferrer' : undefined}
                 >

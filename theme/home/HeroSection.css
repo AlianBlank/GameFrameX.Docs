@@ -176,6 +176,7 @@ html.dark .rp-hero2 {
 }
 
 .rp-bus {
+  position: relative;
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
   gap: 0 14px;
@@ -219,6 +220,46 @@ html.dark .rp-hero2 {
   min-height: 38px;
 }
 
+/* svg cable layer: paths are measured from the real DOM position of each
+   node chip and the hub card, so connections stay exact under any
+   language / row height / column width */
+.rp-bus__svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.rp-bus__line {
+  fill: none;
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+
+.rp-bus__port {
+  fill: var(--rp-hero2-node-bg);
+  stroke-width: 2;
+}
+
+.rp-bus__cable--engine .rp-bus__line {
+  stroke: var(--rp-hero2-wire-engine);
+}
+
+.rp-bus__cable--server .rp-bus__line {
+  stroke: var(--rp-hero2-wire-server);
+}
+
+.rp-bus__cable--engine .rp-bus__port {
+  fill: var(--rp-hero2-wire-engine);
+  stroke: var(--rp-hero2-wire-engine);
+}
+
+.rp-bus__cable--server .rp-bus__port {
+  fill: var(--rp-hero2-wire-server);
+  stroke: var(--rp-hero2-wire-server);
+}
+
 .rp-bus__node {
   display: inline-flex;
   align-items: center;
@@ -258,60 +299,40 @@ html.dark .rp-hero2 {
   flex-shrink: 0;
 }
 
-.rp-bus__wire {
-  position: relative;
-  flex: 1;
-  min-width: 20px;
-  height: 2px;
-  border-radius: 1px;
-}
-
-.rp-bus__wire--engine {
-  background: linear-gradient(90deg, transparent, var(--rp-hero2-wire-engine));
-}
-
-.rp-bus__side--servers .rp-bus__wire--server {
-  background: linear-gradient(90deg, var(--rp-hero2-wire-server), transparent);
-}
-
+/* packets travel along the measured svg paths via motion path;
+   browsers without offset-path support simply show no animation */
 .rp-bus__packet {
-  position: absolute;
-  top: 50%;
-  left: 0;
-  width: 6px;
-  height: 6px;
-  margin-top: -3px;
-  border-radius: 50%;
-  opacity: 0;
+  display: none;
 }
 
-.rp-bus__packet--req {
-  background: var(--rp-hero2-wire-server);
-  box-shadow: 0 0 6px var(--rp-hero2-wire-server);
-  animation: rp-bus-travel-right 3.4s linear infinite;
-  animation-delay: calc(var(--row, 0) * 0.55s + 0.2s);
+@supports (offset-path: path('M0 0')) {
+  .rp-bus__packet {
+    display: inline;
+    opacity: 0;
+  }
+
+  .rp-bus__cable--engine .rp-bus__packet {
+    fill: var(--rp-hero2-wire-engine);
+  }
+
+  .rp-bus__cable--server .rp-bus__packet {
+    fill: var(--rp-hero2-wire-server);
+  }
+
+  .rp-bus__packet--req {
+    animation: rp-bus-flow 3.4s linear infinite;
+    animation-delay: calc(var(--row, 0) * 0.55s + 0.2s);
+  }
+
+  .rp-bus__packet--resp {
+    animation: rp-bus-flow-back 3.4s linear infinite;
+    animation-delay: calc(var(--row, 0) * 0.55s + 1.7s);
+  }
 }
 
-.rp-bus__side--engines .rp-bus__packet--req {
-  background: var(--rp-hero2-wire-engine);
-  box-shadow: 0 0 6px var(--rp-hero2-wire-engine);
-}
-
-.rp-bus__packet--resp {
-  background: var(--rp-hero2-wire-engine);
-  box-shadow: 0 0 6px var(--rp-hero2-wire-engine);
-  animation: rp-bus-travel-left 3.4s linear infinite;
-  animation-delay: calc(var(--row, 0) * 0.55s + 1.7s);
-}
-
-.rp-bus__side--servers .rp-bus__packet--resp {
-  background: var(--rp-hero2-wire-server);
-  box-shadow: 0 0 6px var(--rp-hero2-wire-server);
-}
-
-@keyframes rp-bus-travel-right {
+@keyframes rp-bus-flow {
   0% {
-    left: 0;
+    offset-distance: 0%;
     opacity: 0;
   }
   12% {
@@ -321,14 +342,14 @@ html.dark .rp-hero2 {
     opacity: 1;
   }
   100% {
-    left: calc(100% - 6px);
+    offset-distance: 100%;
     opacity: 0;
   }
 }
 
-@keyframes rp-bus-travel-left {
+@keyframes rp-bus-flow-back {
   0% {
-    left: calc(100% - 6px);
+    offset-distance: 100%;
     opacity: 0;
   }
   12% {
@@ -338,7 +359,7 @@ html.dark .rp-hero2 {
     opacity: 1;
   }
   100% {
-    left: 0;
+    offset-distance: 0%;
     opacity: 0;
   }
 }
@@ -443,7 +464,7 @@ html.dark .rp-hero2 {
     gap: 12px;
   }
 
-  .rp-bus__wire {
+  .rp-bus__svg {
     display: none;
   }
 

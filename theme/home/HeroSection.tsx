@@ -1,6 +1,6 @@
-import { Fragment } from 'react';
+import { Fragment, useLayoutEffect, useRef, useState } from 'react';
 import { useLang } from '@rspress/core/runtime';
-import { landingI18n } from './i18n';
+import { landingI18n, localeHref } from './i18n';
 import './HeroSection.css';
 
 const engineLogos: Record<string, string> = {
@@ -66,9 +66,72 @@ function ServerIcon({ kind }: { kind: string }) {
   );
 }
 
+// 一条实测坐标画出的「线缆」：起点 = 节点芯片边缘，终点 = 协议卡片边缘中心
+interface BusCable {
+  d: string;
+  x1: number;
+  y1: number;
+  x2: number;
+  y2: number;
+  tone: 'engine' | 'server';
+  row: number;
+}
+
 export default function HeroSection() {
   const lang = useLang();
   const t = (landingI18n[lang] || landingI18n.en).hero;
+
+  const busRef = useRef<HTMLDivElement>(null);
+  const cardRef = useRef<HTMLDivElement>(null);
+  // 引擎芯片在前、服务端芯片在后，顺序与下方 ref 回调一致
+  const chipRefs = useRef<(HTMLElement | null)[]>([]);
+  const [cables, setCables] = useState<BusCable[]>([]);
+
+  useLayoutEffect(() => {
+    const bus = busRef.current;
+    const card = cardRef.current;
+    if (!bus || !card) {
+      return;
+    }
+
+    const measure = () => {
+      const busRect = bus.getBoundingClientRect();
+      const cardRect = card.getBoundingClientRect();
+      const hubY = cardRect.top + cardRect.height / 2 - busRect.top;
+
+      const next: BusCable[] = [];
+      chipRefs.current.forEach((chip) => {
+        if (!chip) {
+          return;
+        }
+        const engine = chip.dataset.side === 'engine';
+        const rect = chip.getBoundingClientRect();
+        const x1 = (engine ? rect.right : rect.left) - busRect.left;
+        const y1 = rect.top + rect.height / 2 - busRect.top;
+        const x2 = (engine ? cardRect.left : cardRect.right) - busRect.left;
+        // 平滑线缆：两端水平切线的三次贝塞尔
+        const dx = (x2 - x1) * 0.45;
+        next.push({
+          d: `M ${x1} ${y1} C ${x1 + dx} ${y1}, ${x2 - dx} ${hubY}, ${x2} ${hubY}`,
+          x1,
+          y1,
+          x2,
+          y2: hubY,
+          tone: engine ? 'engine' : 'server',
+          row: Number(chip.dataset.row) || 0,
+        });
+      });
+      setCables(next);
+    };
+
+    measure();
+    const observer = new ResizeObserver(measure);
+    observer.observe(bus);
+    if (document.fonts) {
+      document.fonts.ready.then(() => measure());
+    }
+    return () => observer.disconnect();
+  }, [lang]);
 
   return (
     <section className="rp-hero2">
@@ -81,7 +144,7 @@ export default function HeroSection() {
             {t.actions.map((action) => (
               <a
                 key={action.link}
-                href={`/${lang}${action.link}`}
+                href={localeHref(lang, action.link)}
                 className={`rp-hero2__btn rp-hero2__btn--${action.theme}`}
               >
                 {action.text}
@@ -97,7 +160,7 @@ export default function HeroSection() {
                     /
                   </span>
                 )}
-                <a className="rp-hero2__path" href={`/${lang}${p.href}`}>
+                <a className="rp-hero2__path" href={localeHref(lang, p.href)}>
                   {p.text}
                 </a>
               </Fragment>
@@ -106,16 +169,62 @@ export default function HeroSection() {
         </div>
 
         <div className="rp-hero2__stage">
-          <div className="rp-bus">
+          <div className="rp-bus" ref={busRef}>
+            <svg className="rp-bus__svg" aria-hidden="true">
+              {cables.map((cable) => (
+                <g
+                  key={`${cable.tone}-${cable.row}`}
+                  className={`rp-bus__cable rp-bus__cable--${cable.tone}`}
+                >
+                  <path className="rp-bus__line" d={cable.d} />
+                  <circle
+                    className="rp-bus__port"
+                    cx={cable.x1}
+                    cy={cable.y1}
+                    r="2.5"
+                  />
+                  <circle
+                    className="rp-bus__port rp-bus__port--hub"
+                    cx={cable.x2}
+                    cy={cable.y2}
+                    r="3"
+                  />
+                  <circle
+                    className="rp-bus__packet rp-bus__packet--req"
+                    r="2.5"
+                    style={
+                      {
+                        offsetPath: `path('${cable.d}')`,
+                        '--row': cable.row,
+                      } as React.CSSProperties
+                    }
+                  />
+                  <circle
+                    className="rp-bus__packet rp-bus__packet--resp"
+                    r="2.5"
+                    style={
+                      {
+                        offsetPath: `path('${cable.d}')`,
+                        '--row': cable.row,
+                      } as React.CSSProperties
+                    }
+                  />
+                </g>
+              ))}
+            </svg>
+
             <div className="rp-bus__side rp-bus__side--engines">
               <span className="rp-bus__side-label">{t.enginesLabel}</span>
               {engineNames.map((name, i) => (
-                <div
-                  key={name}
-                  className="rp-bus__row"
-                  style={{ '--row': i } as React.CSSProperties}
-                >
-                  <span className="rp-bus__node rp-bus__node--engine">
+                <div key={name} className="rp-bus__row">
+                  <span
+                    className="rp-bus__node rp-bus__node--engine"
+                    data-side="engine"
+                    data-row={i}
+                    ref={(el) => {
+                      chipRefs.current[i] = el;
+                    }}
+                  >
                     <img
                       className="rp-bus__logo"
                       src={engineLogos[name]}
@@ -124,16 +233,12 @@ export default function HeroSection() {
                     />
                     <span className="rp-bus__name">{name}</span>
                   </span>
-                  <span className="rp-bus__wire rp-bus__wire--engine">
-                    <i className="rp-bus__packet rp-bus__packet--req" />
-                    <i className="rp-bus__packet rp-bus__packet--resp" />
-                  </span>
                 </div>
               ))}
             </div>
 
             <div className="rp-bus__hub">
-              <div className="rp-bus__card">
+              <div className="rp-bus__card" ref={cardRef}>
                 <span className="rp-bus__badge">{t.busLabel}</span>
                 <span className="rp-bus__file">{t.busTitle}</span>
                 <pre className="rp-bus__code">
@@ -164,16 +269,15 @@ export default function HeroSection() {
             <div className="rp-bus__side rp-bus__side--servers">
               <span className="rp-bus__side-label">{t.serversLabel}</span>
               {serverNodes.map((node, i) => (
-                <div
-                  key={node.label}
-                  className="rp-bus__row"
-                  style={{ '--row': i } as React.CSSProperties}
-                >
-                  <span className="rp-bus__wire rp-bus__wire--server">
-                    <i className="rp-bus__packet rp-bus__packet--req" />
-                    <i className="rp-bus__packet rp-bus__packet--resp" />
-                  </span>
-                  <span className="rp-bus__node rp-bus__node--server">
+                <div key={node.label} className="rp-bus__row">
+                  <span
+                    className="rp-bus__node rp-bus__node--server"
+                    data-side="server"
+                    data-row={i}
+                    ref={(el) => {
+                      chipRefs.current[engineNames.length + i] = el;
+                    }}
+                  >
                     <ServerIcon kind={node.icon} />
                     <span className="rp-bus__name">{node.label}</span>
                   </span>

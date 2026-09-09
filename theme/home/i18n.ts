@@ -170,7 +170,18 @@ const en: LandingTranslations = {
     clientLabel: 'Client',
     serverLabel: 'Server',
     platformsLabel: 'Ship to',
-    platforms: ['iOS', 'Android', 'Windows', 'macOS', 'Linux', 'WebGL'],
+    platforms: [
+      'iOS',
+      'Android',
+      'Windows',
+      'macOS',
+      'Linux',
+      'WebGL',
+      'WeChat Mini Games',
+      'Douyin Mini Games',
+      'Kuaishou Mini Games',
+      'Alipay Mini Games',
+    ],
   },
   versus: {
     eyebrow: '// the usual way vs gameframex',
@@ -360,7 +371,18 @@ const zhCN: LandingTranslations = {
     clientLabel: '客户端',
     serverLabel: '服务端',
     platformsLabel: '发布目标平台',
-    platforms: ['iOS', 'Android', 'Windows', 'macOS', 'Linux', 'WebGL'],
+    platforms: [
+      'iOS',
+      'Android',
+      'Windows',
+      'macOS',
+      'Linux',
+      'WebGL',
+      '微信小游戏',
+      '抖音小游戏',
+      '快手小游戏',
+      '支付宝小游戏',
+    ],
   },
   versus: {
     eyebrow: '// 传统做法对比',
@@ -550,7 +572,18 @@ const zhTW: LandingTranslations = {
     clientLabel: '用戶端',
     serverLabel: '伺服器端',
     platformsLabel: '發布目標平台',
-    platforms: ['iOS', 'Android', 'Windows', 'macOS', 'Linux', 'WebGL'],
+    platforms: [
+      'iOS',
+      'Android',
+      'Windows',
+      'macOS',
+      'Linux',
+      'WebGL',
+      '微信小遊戲',
+      '抖音小遊戲',
+      '快手小遊戲',
+      '支付寶小遊戲',
+    ],
   },
   versus: {
     eyebrow: '// 傳統做法對比',
@@ -740,7 +773,18 @@ const ja: LandingTranslations = {
     clientLabel: 'クライアント',
     serverLabel: 'サーバー',
     platformsLabel: 'リリース対象プラットフォーム',
-    platforms: ['iOS', 'Android', 'Windows', 'macOS', 'Linux', 'WebGL'],
+    platforms: [
+      'iOS',
+      'Android',
+      'Windows',
+      'macOS',
+      'Linux',
+      'WebGL',
+      'WeChat ミニゲーム',
+      'Douyin ミニゲーム',
+      'Kuaishou ミニゲーム',
+      'Alipay ミニゲーム',
+    ],
   },
   versus: {
     eyebrow: '// 従来のやり方との比較',
@@ -930,7 +974,18 @@ const ko: LandingTranslations = {
     clientLabel: '클라이언트',
     serverLabel: '서버',
     platformsLabel: '배포 대상 플랫폼',
-    platforms: ['iOS', 'Android', 'Windows', 'macOS', 'Linux', 'WebGL'],
+    platforms: [
+      'iOS',
+      'Android',
+      'Windows',
+      'macOS',
+      'Linux',
+      'WebGL',
+      'WeChat 미니게임',
+      'Douyin 미니게임',
+      'Kuaishou 미니게임',
+      'Alipay 미니게임',
+    ],
   },
   versus: {
     eyebrow: '// 기존 방식 비교',
@@ -1064,3 +1119,12 @@ export const landingI18n: Record<string, LandingTranslations> = {
   ja,
   ko,
 };
+
+// 默认语言 en 的路由不带 /en 前缀（Rspress 默认语言落在根路径），其余语言加 /<lang> 前缀。
+// 外链（不以 / 开头）原样返回。
+export function localeHref(lang: string, href: string) {
+  if (!href.startsWith('/')) {
+    return href;
+  }
+  return lang === 'en' ? href : `/${lang}${href}`;
+}

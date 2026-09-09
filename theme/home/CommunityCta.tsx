@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { useLang } from '@rspress/core/runtime';
 import { useScrollReveal } from './useScrollReveal';
-import { landingI18n } from './i18n';
+import { landingI18n, localeHref } from './i18n';
 import './CommunityCta.css';
 
 const socialLinks = [
@@ -60,7 +60,7 @@ export default function CommunityCta() {
         <div className="rp-community__actions">
           <a
             className="rp-community__btn rp-community__btn--primary"
-            href={`/${lang}/client/unity/`}
+            href={localeHref(lang, '/client/unity/')}
           >
             {t.primary}
           </a>
