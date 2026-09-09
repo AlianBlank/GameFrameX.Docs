@@ -39,6 +39,7 @@ const GAME_ASSETS: GameAsset[] = [
     stores: [
       { label: 'TapTap', href: 'https://www.taptap.cn/app/834077' },
       { label: 'App Store', href: 'https://apps.apple.com/cn/app/id6767831562' },
+      { label: '鸿蒙', href: 'https://appgallery.huawei.com/app/detail?id=com.zlsj.lxhb.hmos.huawei' },
       { label: '抖音' },
       { label: '支付宝' },
       { label: '快手' },
